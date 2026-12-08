@@ -3635,6 +3635,18 @@ setText(
           customer.registrationNumber
         );
 
+                // ========================================
+        // メーカー名の初期値を反映
+        // ========================================
+
+        const staffManufacturerInput =
+          document.getElementById("staffManufacturer");
+
+        if (staffManufacturerInput) {
+          staffManufacturerInput.value =
+            customer.manufacturer ?? "";
+        }
+
 
         // ========================================
         // 車両詳細情報の初期値を反映
