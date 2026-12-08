@@ -3594,10 +3594,36 @@ setText(
   customer.carName
 );
 
-        setText(
+                setText(
           "registrationNumber",
           customer.registrationNumber
         );
+
+
+        // ========================================
+        // 車両詳細情報の初期値を反映
+        // ========================================
+
+        const vehicleFields = {
+          staffFirstRegistrationDate: customer.firstRegistrationDate,
+          staffChassisNumber: customer.chassisNumber,
+          staffModelCode: customer.modelCode,
+          staffModelDesignationNumber: customer.modelDesignationNumber,
+          staffClassificationNumber: customer.classificationNumber,
+          staffVehicleCategory: customer.vehicleCategory,
+          staffInspectionExpiryDate: customer.inspectionExpiryDate
+        };
+
+        Object.entries(vehicleFields).forEach(function ([id, value]) {
+          const input = document.getElementById(id);
+
+          if (input) {
+            input.value = value ?? "";
+          }
+        });
+
+        updateFirstRegistrationDateDisplay();
+        updateInspectionExpiryDateDisplay();
 
 
         document.getElementById("loading").style.display = "none";
