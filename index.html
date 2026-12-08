@@ -7666,6 +7666,119 @@ restrictNumberInput(
   staffClassificationNumberInput
 );
 
+    // ========================================
+// スタッフ側 車両詳細情報8項目を一括保存
+// ========================================
+
+document
+  .getElementById("staffSaveVehicleDetailsButton")
+  .addEventListener("click", async function () {
+
+    const button = this;
+
+    const message = document.getElementById(
+      "staffVehicleDetailsMessage"
+    );
+
+    message.textContent = "";
+    message.style.color = "";
+
+    const firstRegistrationDate =
+      document.getElementById("staffFirstRegistrationDate").value;
+
+    const chassisNumber =
+      document.getElementById("staffChassisNumber").value.trim();
+
+    const modelCode =
+      document.getElementById("staffModelCode").value.trim();
+
+    const modelDesignationNumber =
+      document.getElementById("staffModelDesignationNumber").value.trim();
+
+    const classificationNumber =
+      document.getElementById("staffClassificationNumber").value.trim();
+
+    const manufacturer =
+      document.getElementById("staffManufacturer").value;
+
+    const vehicleCategory =
+      document.getElementById("staffVehicleCategory").value;
+
+    const inspectionExpiryDate =
+      document.getElementById("staffInspectionExpiryDate").value;
+
+    // 初度登録年月はkintoneの日付形式に合わせる
+    const formattedFirstRegistrationDate =
+      /^\d{4}-\d{2}$/.test(firstRegistrationDate)
+        ? firstRegistrationDate + "-01"
+        : firstRegistrationDate;
+
+    try {
+
+      button.disabled = true;
+      button.textContent = "保存中...";
+
+      const response = await fetch(
+        UPDATE_FLOW_URL,
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+            vehicleId: vehicleId,
+            field: "vehicleDetails",
+            firstRegistrationDate: formattedFirstRegistrationDate,
+            chassisNumber: chassisNumber,
+            modelCode: modelCode,
+            modelDesignationNumber: modelDesignationNumber,
+            classificationNumber: classificationNumber,
+            manufacturer: manufacturer,
+            vehicleCategory: vehicleCategory,
+            inspectionExpiryDate: inspectionExpiryDate
+          })
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(
+          "HTTPステータス：" + response.status
+        );
+      }
+
+      const data = await response.json();
+
+      if (data.success !== true) {
+        throw new Error(
+          "Power Automateから保存成功の応答がありません。"
+        );
+      }
+
+      message.style.color = "#16803c";
+      message.textContent =
+        "車両詳細情報を保存しました。";
+
+    } catch (error) {
+
+      console.error(error);
+
+      message.style.color = "#d93025";
+      message.textContent =
+        "保存に失敗しました。" +
+        (error.message || "");
+
+    } finally {
+
+      button.disabled = false;
+      button.textContent =
+        "車両詳細情報を保存";
+
+    }
+
+  });
+
 // ========================================
 // スタッフ側 単一項目をPower Automateへ保存
 // ========================================
