@@ -4228,7 +4228,11 @@ function showLoginScreen() {
   document.getElementById("staffModeScreen").style.display =
     "none";
 
-  document.getElementById("staffScreen").style.display =
+    document.getElementById("staffScreen").style.display =
+    "none";
+
+  // 対応履歴作成画面も非表示にする
+  document.getElementById("historyCreationScreen").style.display =
     "none";
 
   document.getElementById("loading").style.display =
@@ -4250,8 +4254,11 @@ function hideLoginScreen() {
     document.getElementById("staffModeScreen").style.display =
       savedScreenState.staffModeScreen;
 
-    document.getElementById("staffScreen").style.display =
+        document.getElementById("staffScreen").style.display =
       savedScreenState.staffScreen;
+
+    document.getElementById("historyCreationScreen").style.display =
+      savedScreenState.historyCreationScreen;
 
     savedScreenState = null;
 
