@@ -1569,6 +1569,77 @@
     .work-confirmation-space .history-section-title {
       margin-bottom: 12px;
     }
+    /* 作業確認書：カテゴリ選択の試作（商品マスタ未連携） */
+    .work-product-categories {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .work-product-category {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 12px 14px;
+      border: 1px solid #d5d5d5;
+      border-radius: 8px;
+      background: #f8f9f8;
+      color: #333333;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .work-product-category:has(input:checked) {
+      background: #eef9f1;
+      border-color: #00b84f;
+    }
+    .work-product-category input {
+      width: 21px;
+      height: 21px;
+      margin: 0;
+      accent-color: #00b84f;
+    }
+    .work-product-options {
+      margin-top: 20px;
+    }
+    .work-product-options[hidden], .work-product-note[hidden] {
+      display: none;
+    }
+    .work-product-label {
+      display: block;
+      margin-bottom: 9px;
+      color: #00b84f;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .work-product-select {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid #d5d5d5;
+      border-radius: 7px;
+      color: #333333;
+      font: inherit;
+      font-size: 16px;
+    }
+    .work-product-select:focus-visible, .work-product-category:focus-within {
+      outline: 2px solid #00b84f;
+      outline-offset: 2px;
+    }
+    .work-product-note {
+      margin: 16px 0 0;
+      padding: 12px;
+      background: #f7f7f7;
+      border-radius: 7px;
+      color: #666666;
+      font-size: 14px;
+    }
+    @media (max-width: 400px) {
+      .work-product-categories { grid-template-columns: 1fr; }
+    }
+
     .work-confirmation-guide {
       margin: 0;
       color: #666666;
@@ -4121,7 +4192,27 @@
       <!-- 作業確認書ありを選択した場合のみ表示する共通画面内のスペース -->
       <section id="workConfirmationSpace" class="work-confirmation-space" aria-labelledby="workConfirmationTitle">
         <h2 id="workConfirmationTitle" class="history-section-title">作業確認書作成</h2>
-        <p class="work-confirmation-guide">作業確認書の入力項目・説明・電子署名は、次の工程で追加します。</p>
+          <p class="work-confirmation-guide">作業する商品カテゴリを選択してください。</p>
+          <div class="work-product-categories" role="group" aria-label="商品カテゴリ">
+            <label class="work-product-category" for="workTireCheck">
+              <input type="checkbox" id="workTireCheck" />
+              <span>タイヤ</span>
+            </label>
+            <label class="work-product-category" for="workOilCheck">
+              <input type="checkbox" id="workOilCheck" />
+              <span>オイル</span>
+            </label>
+          </div>
+          <div id="workTireOptions" class="work-product-options" hidden>
+            <label for="workTireService" class="work-product-label">タイヤ作業</label>
+            <select id="workTireService" class="work-product-select" disabled>
+              <option value="">作業を選択してください</option>
+              <option value="タイヤ脱着">タイヤ脱着</option>
+              <option value="タイヤ交換">タイヤ交換</option>
+              <option value="廃タイヤ">廃タイヤ</option>
+            </select>
+          </div>
+          <p id="workOilNotice" class="work-product-note" hidden>オイル作業の選択肢は今後追加します。</p>
       </section>
 
   </div>
@@ -10301,6 +10392,22 @@ async function loadHistoryRecords() {
       '<div class="history-error">対応履歴を取得できませんでした。</div>';
   }
 }
+
+  // 作業確認書：商品カテゴリ選択（画面内のみ。保存・商品マスタ連携なし）
+  const workTireCheck = document.getElementById("workTireCheck");
+  const workOilCheck = document.getElementById("workOilCheck");
+  const workTireOptions = document.getElementById("workTireOptions");
+  const workTireService = document.getElementById("workTireService");
+  const workOilNotice = document.getElementById("workOilNotice");
+
+  workTireCheck.addEventListener("change", function () {
+    workTireOptions.hidden = !this.checked;
+    workTireService.disabled = !this.checked;
+    if (!this.checked) workTireService.value = "";
+  });
+  workOilCheck.addEventListener("change", function () {
+    workOilNotice.hidden = !this.checked;
+  });
 
 // 作業確認書ありのときだけ、対応履歴作成フォームを開閉できる。
 const historyFormToggle = document.getElementById("historyFormToggle");
