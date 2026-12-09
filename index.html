@@ -1233,6 +1233,62 @@
 
 <body>
 
+  <!-- ====================================== -->
+  <!-- 初回ログイン画面 -->
+  <!-- ====================================== -->
+
+  <div id="loginScreen" class="container">
+
+    <div class="page-header">
+      <h1 class="page-title">
+        顧客マスタ確認
+      </h1>
+    </div>
+
+    <div class="info-card">
+
+      <div class="card-header">
+        スタッフログイン
+      </div>
+
+      <p style="font-size: 14px; line-height: 1.7; color: #666;">
+        ご利用にはスタッフ認証が必要です。<br>
+        パスワードを入力して下さい。
+      </p>
+
+      <div class="edit-form-group">
+
+        <label for="loginPassword">
+          パスワード
+        </label>
+
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="パスワードを入力して下さい"
+          autocomplete="off"
+        >
+
+      </div>
+
+      <button
+        type="button"
+        id="loginButton"
+        class="confirm-button"
+      >
+        ログイン
+      </button>
+
+      <div
+        id="loginMessage"
+        class="edit-message"
+        aria-live="polite"
+      ></div>
+
+    </div>
+
+  </div>
+
   <div class="container">
 
     <div id="loading">
@@ -3383,6 +3439,219 @@
 
 
   <script>
+    // ========================================
+// ログイン認証設定
+// ========================================
+
+// 新しく作成したPower Automate認証フロー
+const LOGIN_FLOW_URL =
+  "https://default1a2cf14ad33440fe9e6c8e9728b84d.0d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/workflows/af2509563b164e14a9441ac21417bf54/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=CzwYekMneO40o7wVh3FyrIbR3M7tWg528nYUR3jw9YU";
+
+// 認証情報の保存先
+const AUTH_STORAGE_KEY = "customerMasterAuth";
+
+// ========================================
+// 保存済み認証情報を取得
+// ========================================
+
+function getAuthSession() {
+
+  try {
+
+    const saved = localStorage.getItem(
+      AUTH_STORAGE_KEY
+    );
+
+    if (!saved) {
+      return null;
+    }
+
+    const session = JSON.parse(saved);
+
+    if (
+      !session.authToken ||
+      !session.expiresAt ||
+      Date.now() >= new Date(session.expiresAt).getTime()
+    ) {
+
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      return null;
+
+    }
+
+    return session;
+
+  } catch (error) {
+
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+    return null;
+
+  }
+
+}
+
+// ========================================
+// 認証情報を保存
+// ========================================
+
+function saveAuthSession(data) {
+
+  localStorage.setItem(
+    AUTH_STORAGE_KEY,
+    JSON.stringify({
+      authToken: data.authToken,
+      expiresAt: data.expiresAt
+    })
+  );
+
+}
+
+// ========================================
+// 認証トークンを取得
+// ========================================
+
+function getAuthToken() {
+
+  const session = getAuthSession();
+
+  return session ? session.authToken : null;
+
+}
+
+    // ========================================
+// ログイン画面の表示切り替え
+// ========================================
+
+function showLoginScreen() {
+
+  document.getElementById("loginScreen").style.display =
+    "block";
+
+  document.getElementById("customerInfo").style.display =
+    "none";
+
+}
+
+function hideLoginScreen() {
+
+  document.getElementById("loginScreen").style.display =
+    "none";
+
+}
+
+
+// ========================================
+// ログイン認証処理
+// ========================================
+
+async function loginCustomerMaster() {
+
+  const passwordInput =
+    document.getElementById("loginPassword");
+
+  const loginButton =
+    document.getElementById("loginButton");
+
+  const message =
+    document.getElementById("loginMessage");
+
+  const password = passwordInput.value;
+
+  message.textContent = "";
+
+  if (!password) {
+
+    message.textContent =
+      "パスワードを入力してください。";
+
+    return;
+
+  }
+
+  try {
+
+    loginButton.disabled = true;
+    loginButton.textContent = "認証中...";
+
+    const response = await fetch(
+      LOGIN_FLOW_URL,
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          password: password
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("認証通信に失敗しました。");
+    }
+
+    const data = await response.json();
+
+    if (
+      data.success !== true ||
+      !data.authToken ||
+      !data.expiresAt
+    ) {
+
+      message.textContent =
+        "パスワードが正しくありません。";
+
+      return;
+
+    }
+
+    saveAuthSession(data);
+
+    passwordInput.value = "";
+
+    hideLoginScreen();
+
+    await loadCustomer();
+
+  } catch (error) {
+
+    console.error(error);
+
+    message.textContent =
+      "ログインできませんでした。再度お試しください。";
+
+  } finally {
+
+    loginButton.disabled = false;
+    loginButton.textContent = "ログイン";
+
+  }
+
+}
+
+
+// ========================================
+// ログインボタン
+// ========================================
+
+document.getElementById("loginButton")
+  .addEventListener("click", loginCustomerMaster);
+
+
+// ========================================
+// Enterキーでログイン
+// ========================================
+
+document.getElementById("loginPassword")
+  .addEventListener("keydown", function (event) {
+
+    if (event.key === "Enter") {
+      loginCustomerMaster();
+    }
+
+  });
     
     const FLOW_URL = "https://default1a2cf14ad33440fe9e6c8e9728b84d.0d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/31/workflows/d16e39d6d0ff4faabbe0a9bf1ce2417b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=oGGn3CgyfgKqxlSJIQu8y3GLl-AEn7PvQ3Jcuiistrg";
 
@@ -3503,8 +3772,9 @@
             "Content-Type": "application/json"
           },
 
-          body: JSON.stringify({
-            vehicleId: vehicleId
+                    body: JSON.stringify({
+            vehicleId: vehicleId,
+            authToken: getAuthToken()
           })
 
         });
@@ -4718,11 +4988,12 @@ editPostalCode2Input.addEventListener(
                   "application/json"
               },
 
-              body: JSON.stringify({
-                vehicleId: vehicleId,
-                field: "furigana",
-                value: value
-              })
+                        body: JSON.stringify({
+            vehicleId: vehicleId,
+            field: field,
+            value: value,
+            authToken: getAuthToken()
+          })
 
             }
           );
@@ -5410,14 +5681,15 @@ document
               },
 
               body: JSON.stringify({
-                vehicleId: vehicleId,
-                field: "address",
-                postalCode: postalCode,
-                address1: address1,
-                address2: address2,
-                address3: address3,
-                addressManual: addressManual
-              })
+  vehicleId: vehicleId,
+  field: "address",
+  postalCode: postalCode,
+  address1: address1,
+  address2: address2,
+  address3: address3,
+  addressManual: addressManual,
+  authToken: getAuthToken()
+})
 
             }
           );
@@ -7728,17 +8000,18 @@ document
           },
 
           body: JSON.stringify({
-            vehicleId: vehicleId,
-            field: "vehicleDetails",
-            firstRegistrationDate: formattedFirstRegistrationDate,
-            chassisNumber: chassisNumber,
-            modelCode: modelCode,
-            modelDesignationNumber: modelDesignationNumber,
-            classificationNumber: classificationNumber,
-            manufacturer: manufacturer,
-            vehicleCategory: vehicleCategory,
-            inspectionExpiryDate: inspectionExpiryDate
-          })
+  vehicleId: vehicleId,
+  field: "vehicleDetails",
+  authToken: getAuthToken(),
+  firstRegistrationDate: formattedFirstRegistrationDate,
+  chassisNumber: chassisNumber,
+  modelCode: modelCode,
+  modelDesignationNumber: modelDesignationNumber,
+  classificationNumber: classificationNumber,
+  manufacturer: manufacturer,
+  vehicleCategory: vehicleCategory,
+  inspectionExpiryDate: inspectionExpiryDate
+})
         }
       );
 
@@ -8688,14 +8961,15 @@ if (
               },
 
               body: JSON.stringify({
-                vehicleId: vehicleId,
-                field: "address",
-                postalCode: postalCode,
-                address1: address1,
-                address2: address2,
-                address3: address3,
-                addressManual: addressManual
-              })
+  vehicleId: vehicleId,
+  field: "address",
+  postalCode: postalCode,
+  address1: address1,
+  address2: address2,
+  address3: address3,
+  addressManual: addressManual,
+  authToken: getAuthToken()
+})
 
             }
           );
@@ -8845,10 +9119,34 @@ if (
 
 
 // ========================================
-// 顧客情報を読み込む
+// ログイン状態を確認して初期表示
 // ========================================
 
-loadCustomer();
+async function initializeCustomerMaster() {
+
+  const session = getAuthSession();
+
+  if (session) {
+
+    // 有効な認証情報が保存されている場合
+    hideLoginScreen();
+
+    await loadCustomer();
+
+  } else {
+
+    // 未認証または有効期限切れの場合
+    showLoginScreen();
+
+  }
+
+}
+
+// ========================================
+// 初期処理を実行
+// ========================================
+
+initializeCustomerMaster();
   
   </script>
   
