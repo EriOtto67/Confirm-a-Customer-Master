@@ -8091,11 +8091,12 @@ async function saveStaffSingleField(
               "application/json"
           },
 
-          body: JSON.stringify({
-            vehicleId: vehicleId,
-            field: field,
-            value: value
-          })
+      body: JSON.stringify({
+  vehicleId: vehicleId,
+  field: field,
+  value: value,
+  authToken: getAuthToken()
+})
 
         }
       );
