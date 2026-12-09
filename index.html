@@ -1246,6 +1246,27 @@
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
   }
 
+  /* 顧客情報・対応履歴・対応履歴作成・作業確認書を独立したカードにする */
+  .history-section-card {
+    width: 100%;
+    margin-top: 22px;
+    padding: 22px 24px 26px;
+    background: #ffffff;
+    border-top: 5px solid #00c853;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  }
+  #historyCreationScreen .work-confirmation-space {
+    display: none;
+    margin-top: 22px;
+    padding: 22px 24px 26px;
+    background: #ffffff;
+    border: 0;
+    border-top: 5px solid #00c853;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  }
+
   .history-registration {
     margin-bottom: 22px;
     color: #00b84f;
@@ -3956,7 +3977,9 @@
         <div id="historyWorkCustomerBadge" class="history-customer-badge">作業</div>
         <div id="historyKeeperCustomerBadge" class="history-customer-badge">KeePer</div>
       </div>
+    </div><!-- 顧客情報カード -->
 
+    <section class="history-section-card" aria-label="対応履歴">
       <div class="history-area">
         <button
           type="button"
@@ -3974,7 +3997,9 @@
           </div>
         </div>
       </div>
+    </section><!-- 対応履歴カード -->
 
+    <section class="history-section-card" aria-label="対応履歴作成">
       <!-- 作業確認書ありの場合だけ表示する対応履歴フォーム開閉ボタン -->
       <button type="button" id="historyFormToggle" class="history-area-toggle"
         style="display: none; margin-top: 20px;" aria-expanded="true" aria-controls="historyCreateForm">
@@ -4091,6 +4116,7 @@
 </div>
         <div id="historyFormMessage" class="history-form-message" aria-live="polite"></div>
       </div>
+    </section><!-- 対応履歴作成カード -->
 
       <!-- 作業確認書ありを選択した場合のみ表示する共通画面内のスペース -->
       <section id="workConfirmationSpace" class="work-confirmation-space" aria-labelledby="workConfirmationTitle">
@@ -4098,7 +4124,6 @@
         <p class="work-confirmation-guide">作業確認書の入力項目・説明・電子署名は、次の工程で追加します。</p>
       </section>
 
-    </div>
   </div>
 
 
