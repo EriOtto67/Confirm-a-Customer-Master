@@ -1517,7 +1517,46 @@
   }
 
   .history-area {
-    margin-top: 24px;
+    margin-top: 0;
+    border-bottom: 1px solid #e2e2e2;
+  }
+
+  .history-area-toggle {
+    width: 100%;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    color: #00b84f;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .history-area-toggle-text {
+    flex-shrink: 0;
+    color: #666666;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: normal;
+    white-space: nowrap;
+  }
+
+  .history-area-details {
+    display: block;
+    padding: 0 0 24px;
+  }
+
+  .history-area-details.is-closed {
+    display: none;
   }
 
   .history-list {
@@ -1581,8 +1620,13 @@
     }
 
     .history-registration,
-    .history-section-title {
+    .history-section-title,
+    .history-area-toggle {
       font-size: 20px;
+    }
+
+    .history-area-toggle-text {
+      font-size: 12px;
     }
 
     .history-summary-grid {
@@ -3874,6 +3918,24 @@
         <div id="historyKeeperCustomerBadge" class="history-customer-badge">KeePer</div>
       </div>
 
+      <div class="history-area">
+        <button
+          type="button"
+          id="historyAreaToggle"
+          class="history-area-toggle"
+          aria-expanded="false"
+          aria-controls="historyAreaDetails"
+        >
+          <span>対応履歴</span>
+          <span id="historyAreaToggleText" class="history-area-toggle-text">▼ 表示</span>
+        </button>
+        <div id="historyAreaDetails" class="history-area-details is-closed">
+          <div id="historyList" class="history-list">
+            <div class="history-loading">対応履歴を読み込んでいます...</div>
+          </div>
+        </div>
+      </div>
+
       <div id="historyCreateForm" class="history-create-form">
         <div class="history-section-title">対応履歴作成</div>
 
@@ -3970,12 +4032,6 @@
         <div id="historyFormMessage" class="history-form-message" aria-live="polite"></div>
       </div>
 
-      <div class="history-area">
-        <div class="history-section-title">対応履歴</div>
-        <div id="historyList" class="history-list">
-          <div class="history-loading">対応履歴を読み込んでいます...</div>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -9903,6 +9959,20 @@ const HISTORY_CREATE_API_URL =
 
 const historyCreateForm = document.getElementById("historyCreateForm");
 const historySubmitButton = document.getElementById("historySubmitButton");
+const historyAreaToggle = document.getElementById("historyAreaToggle");
+const historyAreaToggleText = document.getElementById("historyAreaToggleText");
+const historyAreaDetails = document.getElementById("historyAreaDetails");
+
+function setHistoryAreaExpanded(expanded) {
+  historyAreaDetails.classList.toggle("is-closed", !expanded);
+  historyAreaToggle.setAttribute("aria-expanded", String(expanded));
+  historyAreaToggleText.textContent = expanded ? "▲ 非表示" : "▼ 表示";
+}
+
+historyAreaToggle.addEventListener("click", function () {
+  const expanded = this.getAttribute("aria-expanded") === "true";
+  setHistoryAreaExpanded(!expanded);
+});
 
 function getHistoryDisplayValue(value) {
   const text = String(value ?? "").trim();
@@ -10138,6 +10208,7 @@ async function openHistoryCreationScreen() {
   document.getElementById("staffScreen").style.display = "none";
   renderHistoryCustomerSummary();
   resetHistoryForm();
+  setHistoryAreaExpanded(false);
   document.getElementById("historyCreationScreen").style.display = "block";
   window.scrollTo({ top: 0, behavior: "smooth" });
   await loadHistoryRecords();
