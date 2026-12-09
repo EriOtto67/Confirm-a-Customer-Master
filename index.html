@@ -10028,10 +10028,10 @@ function renderHistoryCustomerSummary() {
     getDisplayedValue("registrationNumber")
   );
   setHistorySummaryText("historyCarName", getDisplayedValue("carName"));
-  setHistorySummaryText(
-    "historyCustomerSS",
-    firstHistoryValue(customer.ss, customer.assignedSS, customer.storeName, customer.serviceStation)
-  );
+      setHistorySummaryText(
+      "historyCustomerSS",
+      firstHistoryValue(customer.staffSS, customer.ss, customer.assignedSS, customer.storeName, customer.serviceStation)
+    );
   setHistorySummaryText(
     "historyCustomerAttribute",
     firstHistoryValue(customer.attribute, customer.customerAttribute)
