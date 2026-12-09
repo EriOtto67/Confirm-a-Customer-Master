@@ -3857,19 +3857,30 @@ document.getElementById("loginPassword")
         console.log("Power Automate応答:", responseText);
 
 
-        if (!response.ok) {
+if (response.status === 401) {
 
-          throw new Error(
-            "Power Automate通信エラー\n" +
-            "HTTPステータス: " +
-            response.status +
-            "\n\n" +
-            responseText
-          );
+  // 無効な認証情報を削除
+  localStorage.removeItem(AUTH_STORAGE_KEY);
 
-        }
+  // 再ログイン画面へ切り替え
+  showLoginScreen();
 
+  document.getElementById("loginMessage").textContent =
+    "認証の有効期限が切れました。再ログインしてください。";
 
+  return;
+
+}
+
+if (!response.ok) {
+  throw new Error(
+    "Power Automate通信エラー\n" +
+    "HTTPステータス: " +
+    response.status +
+    "\n\n" +
+    responseText
+  );
+}
         let data;
 
 
@@ -5069,12 +5080,30 @@ editPostalCode2Input.addEventListener(
           );
 
 
-        const responseText =
-          await response.text();
+const responseText =
+  await response.text();
 
+if (response.status === 401) {
 
-        if (!response.ok) {
+  localStorage.removeItem(AUTH_STORAGE_KEY);
 
+  pendingSaveRetry = function () {
+
+    saveButton.disabled = false;
+    saveButton.click();
+
+  };
+
+  showLoginScreen();
+
+  message.textContent =
+    "認証期限が切れました。再ログインしてください。";
+
+  return;
+
+}
+
+if (!response.ok) {
           throw new Error(
             "更新に失敗しました。HTTPステータス：" +
             response.status
@@ -5230,24 +5259,40 @@ editPostalCode2Input.addEventListener(
           response.status
         );
 
-        console.log(
-          "氏名更新 Power Automate応答:",
-          responseText
-        );
-
-
-        if (!response.ok) {
-
-          throw new Error(
-            "更新に失敗しました。HTTPステータス：" +
-            response.status
+                  console.log(
+            "氏名更新 Power Automate応答:",
+            responseText
           );
 
-        }
+          // 認証期限切れの場合
+          if (response.status === 401) {
 
+            localStorage.removeItem(AUTH_STORAGE_KEY);
 
-        let data;
+            pendingSaveRetry = function () {
 
+              saveButton.disabled = false;
+              saveButton.click();
+
+            };
+
+            showLoginScreen();
+
+            message.textContent =
+              "認証期限が切れました。再ログインしてください。";
+
+            return;
+
+          }
+
+          if (!response.ok) {
+            throw new Error(
+              "更新に失敗しました。HTTPステータス：" +
+              response.status
+            );
+          }
+
+          let data;
 
         try {
 
@@ -8215,19 +8260,39 @@ async function saveStaffSingleField(
     );
 
 
-    if (!response.ok) {
+      if (response.status === 401) {
 
-      throw new Error(
-        "更新に失敗しました。HTTPステータス：" +
-        response.status
-      );
+        // 古い認証情報を削除
+        localStorage.removeItem(AUTH_STORAGE_KEY);
 
-    }
+        // 再ログイン後に保存を再実行
+        pendingSaveRetry = function () {
 
+          saveButton.disabled = false;
 
-    let data;
+          saveButton.click();
 
+        };
 
+        // ログイン画面を表示
+        showLoginScreen();
+
+        messageElement.textContent =
+          "認証期限が切れました。再ログインしてください。";
+
+        return;
+
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          "更新に失敗しました。HTTPステータス：" +
+          response.status
+        );
+      }
+
+      let data;
+    
     try {
 
       data =
