@@ -1479,10 +1479,29 @@
   }
 
   .history-form-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 20px;
-  }
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.history-form-back-button {
+  min-width: 150px;
+  padding: 11px 24px;
+  color: #555555;
+  background: #eeeeee;
+  border: 2px solid #cccccc;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.history-form-back-button:hover {
+  background: #dddddd;
+}
 
   .history-form-submit-button {
     min-width: 150px;
@@ -4027,8 +4046,22 @@
         </div>
 
         <div class="history-form-actions">
-          <button type="button" id="historySubmitButton" class="history-form-submit-button">登録する</button>
-        </div>
+  <button
+    type="button"
+    id="historyBackButton"
+    class="history-form-back-button"
+  >
+    戻る
+  </button>
+
+  <button
+    type="button"
+    id="historySubmitButton"
+    class="history-form-submit-button"
+  >
+    登録する
+  </button>
+</div>
         <div id="historyFormMessage" class="history-form-message" aria-live="polite"></div>
       </div>
 
@@ -10213,6 +10246,27 @@ async function openHistoryCreationScreen() {
   window.scrollTo({ top: 0, behavior: "smooth" });
   await loadHistoryRecords();
 }
+
+    // ========================================
+// 対応履歴作成画面からスタッフ確認画面へ戻る
+// ========================================
+
+document
+  .getElementById("historyBackButton")
+  .addEventListener("click", function () {
+
+    document.getElementById("historyCreationScreen")
+      .style.display = "none";
+
+    document.getElementById("staffScreen")
+      .style.display = "block";
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  });
 
 document.getElementById("createResponseHistoryButton").addEventListener(
   "click",
