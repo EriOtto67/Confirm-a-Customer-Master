@@ -3524,6 +3524,40 @@ function getAuthToken() {
 
 let pendingSaveRetry = null;
 
+// All update requests pass through this helper. Preserve the original payload
+// and resume the pending request after successful reauthentication.
+async function authenticatedUpdateFetch(options) {
+  async function send() {
+    const payload = JSON.parse(options.body);
+    payload.authToken = getAuthToken();
+    return fetch(UPDATE_FLOW_URL, {
+      ...options,
+      body: JSON.stringify(payload)
+    });
+  }
+
+  if (getAuthToken()) {
+    const response = await send();
+    if (response.status !== 401) return response;
+  }
+
+  localStorage.removeItem(AUTH_STORAGE_KEY);
+  return new Promise((resolve, reject) => {
+    pendingSaveRetry = async function () {
+      try {
+        const response = await send();
+        resolve(response);
+      } catch (error) {
+        reject(error);
+      }
+    };
+    showLoginScreen();
+    document.getElementById("loginMessage").textContent =
+      "認証の有効期限が切れました。再ログインしてください。";
+  });
+}
+
+
 // 再ログイン前の画面状態
 let savedScreenState = null;
 
@@ -3533,7 +3567,9 @@ let savedScreenState = null;
 function showLoginScreen() {
 
   // 現在表示している画面を記録
-  if (!savedScreenState) {
+  if (!savedScreenState && ["customerInfo", "staffModeScreen", "staffScreen"].some(
+    id => getComputedStyle(document.getElementById(id)).display !== "none"
+  )) {
 
     savedScreenState = {
       customerInfo:
@@ -5058,8 +5094,7 @@ editPostalCode2Input.addEventListener(
 
 
         const response =
-          await fetch(
-            UPDATE_FLOW_URL,
+          await authenticatedUpdateFetch(
             {
 
               method: "POST",
@@ -5229,8 +5264,7 @@ if (!response.ok) {
         // ========================================
 
         const response =
-          await fetch(
-            UPDATE_FLOW_URL,
+          await authenticatedUpdateFetch(
             {
 
               method: "POST",
@@ -5417,8 +5451,7 @@ document
 
 
         const response =
-          await fetch(
-            UPDATE_FLOW_URL,
+          await authenticatedUpdateFetch(
             {
 
               method: "POST",
@@ -5572,8 +5605,7 @@ document
 
 
         const response =
-          await fetch(
-            UPDATE_FLOW_URL,
+          await authenticatedUpdateFetch(
             {
 
               method: "POST",
@@ -5786,8 +5818,7 @@ document
 
 
         const response =
-          await fetch(
-            UPDATE_FLOW_URL,
+          await authenticatedUpdateFetch(
             {
 
               method: "POST",
@@ -5967,8 +5998,7 @@ document
 
 
         const response =
-          await fetch(
-            UPDATE_FLOW_URL,
+          await authenticatedUpdateFetch(
             {
 
               method: "POST",
@@ -6126,8 +6156,7 @@ document
 
 
         const response =
-          await fetch(
-            UPDATE_FLOW_URL,
+          await authenticatedUpdateFetch(
             {
 
               method: "POST",
@@ -8109,8 +8138,7 @@ document
       button.disabled = true;
       button.textContent = "保存中...";
 
-      const response = await fetch(
-        UPDATE_FLOW_URL,
+      const response = await authenticatedUpdateFetch(
         {
           method: "POST",
 
@@ -8221,8 +8249,7 @@ async function saveStaffSingleField(
 
 
     const response =
-      await fetch(
-        UPDATE_FLOW_URL,
+      await authenticatedUpdateFetch(
         {
 
           method: "POST",
@@ -9115,8 +9142,7 @@ if (
 
 
         const response =
-          await fetch(
-            UPDATE_FLOW_URL,
+          await authenticatedUpdateFetch(
             {
 
               method: "POST",
