@@ -1291,10 +1291,10 @@
 
   <div class="container">
 
-    <div id="loading">
-      顧客情報を読み込んでいます...
-    </div>
-
+<div id="loading" style="display: none;">
+        顧客情報を読み込んでいます...
+      </div>
+    
     <div id="error"></div>
 
     <div id="customerInfo">
@@ -3518,16 +3518,50 @@ function getAuthToken() {
 
 }
 
-    // ========================================
-// ログイン画面の表示切り替え
+// ========================================
+// 再認証後に再開する保存処理
 // ========================================
 
+let pendingSaveRetry = null;
+
+// 再ログイン前の画面状態
+let savedScreenState = null;
+
+// ========================================
+// ログイン画面の表示切り替え
+// ========================================
 function showLoginScreen() {
+
+  // 現在表示している画面を記録
+  if (!savedScreenState) {
+
+    savedScreenState = {
+      customerInfo:
+        document.getElementById("customerInfo").style.display,
+
+      staffModeScreen:
+        document.getElementById("staffModeScreen").style.display,
+
+      staffScreen:
+        document.getElementById("staffScreen").style.display
+    };
+
+  }
 
   document.getElementById("loginScreen").style.display =
     "block";
 
+  // 既存の画面を非表示にする
   document.getElementById("customerInfo").style.display =
+    "none";
+
+  document.getElementById("staffModeScreen").style.display =
+    "none";
+
+  document.getElementById("staffScreen").style.display =
+    "none";
+
+  document.getElementById("loading").style.display =
     "none";
 
 }
@@ -3537,9 +3571,24 @@ function hideLoginScreen() {
   document.getElementById("loginScreen").style.display =
     "none";
 
+  // 再ログイン前の画面を復元
+  if (savedScreenState) {
+
+    document.getElementById("customerInfo").style.display =
+      savedScreenState.customerInfo;
+
+    document.getElementById("staffModeScreen").style.display =
+      savedScreenState.staffModeScreen;
+
+    document.getElementById("staffScreen").style.display =
+      savedScreenState.staffScreen;
+
+    savedScreenState = null;
+
+  }
+
 }
-
-
+    
 // ========================================
 // ログイン認証処理
 // ========================================
@@ -3607,13 +3656,30 @@ async function loginCustomerMaster() {
 
     }
 
-    saveAuthSession(data);
+        saveAuthSession(data);
 
     passwordInput.value = "";
 
     hideLoginScreen();
 
-    await loadCustomer();
+    // ========================================
+    // 再認証後の保存処理を再開
+    // ========================================
+
+    if (pendingSaveRetry) {
+
+      const retry = pendingSaveRetry;
+
+      pendingSaveRetry = null;
+
+      await retry();
+
+    } else {
+
+      // 通常ログイン時のみ顧客情報を取得
+      await loadCustomer();
+
+    }
 
   } catch (error) {
 
@@ -3729,9 +3795,13 @@ document.getElementById("loginPassword")
     }
 
 
-    async function loadCustomer() {
+  async function loadCustomer() {
 
-      try {
+  document.getElementById("loading").style.display = "block";
+  document.getElementById("error").style.display = "none";
+  document.getElementById("customerInfo").style.display = "none";
+
+  try {
 
         // ========================================
         // 車両ID確認
@@ -8018,6 +8088,32 @@ document
 })
         }
       );
+
+           // ========================================
+      // 認証期限切れの場合は再ログイン
+      // ========================================
+
+            if (response.status === 401) {
+
+        // 無効になった認証情報を削除
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+
+                pendingSaveRetry = function () {
+
+          button.disabled = false;
+
+          button.click();
+
+        };
+
+        showLoginScreen();
+
+        message.textContent =
+          "認証期限が切れました。再ログインしてください。";
+
+        return;
+
+      }
 
       if (!response.ok) {
         throw new Error(
