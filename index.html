@@ -4989,11 +4989,11 @@ editPostalCode2Input.addEventListener(
               },
 
                         body: JSON.stringify({
-            vehicleId: vehicleId,
-            field: field,
-            value: value,
-            authToken: getAuthToken()
-          })
+  vehicleId: vehicleId,
+  field: "furigana",
+  value: value,
+  authToken: getAuthToken()
+})
 
             }
           );
@@ -5142,11 +5142,11 @@ editPostalCode2Input.addEventListener(
               },
 
               body: JSON.stringify({
-                vehicleId: vehicleId,
-                field: "name",
-                value: value
-              })
-
+  vehicleId: vehicleId,
+  field: "name",
+  value: value,
+  authToken: getAuthToken()
+})
             }
           );
 
@@ -5313,11 +5313,12 @@ document
                   "application/json"
               },
 
-              body: JSON.stringify({
-                vehicleId: vehicleId,
-                field: "phoneHome",
-                value: value
-              })
+             body: JSON.stringify({
+  vehicleId: vehicleId,
+  field: "phoneHome",
+  value: value,
+  authToken: getAuthToken()
+})
 
             }
           );
@@ -5467,11 +5468,12 @@ document
                   "application/json"
               },
 
-              body: JSON.stringify({
-                vehicleId: vehicleId,
-                field: "phoneMobile",
-                value: value
-              })
+             body: JSON.stringify({
+  vehicleId: vehicleId,
+  field: "phoneMobile",
+  value: value,
+  authToken: getAuthToken()
+})
 
             }
           );
@@ -5861,11 +5863,12 @@ document
                   "application/json"
               },
 
-              body: JSON.stringify({
-                vehicleId: vehicleId,
-                field: "carName",
-                value: value
-              })
+             body: JSON.stringify({
+  vehicleId: vehicleId,
+  field: "carName",
+  value: value,
+  authToken: getAuthToken()
+})
 
             }
           );
@@ -6019,11 +6022,12 @@ document
                   "application/json"
               },
 
-              body: JSON.stringify({
-                vehicleId: vehicleId,
-                field: "registrationNumber",
-                value: value
-              })
+        body: JSON.stringify({
+  vehicleId: vehicleId,
+  field: "registrationNumber",
+  value: value,
+  authToken: getAuthToken()
+})
 
             }
           );
