@@ -3975,6 +3975,13 @@
         </div>
       </div>
 
+      <!-- 作業確認書ありの場合だけ表示する対応履歴フォーム開閉ボタン -->
+      <button type="button" id="historyFormToggle" class="history-area-toggle"
+        style="display: none; margin-top: 20px;" aria-expanded="true" aria-controls="historyCreateForm">
+        <span>対応履歴作成</span>
+        <span id="historyFormToggleText" class="history-area-toggle-text">▲ 非表示</span>
+      </button>
+
       <div id="historyCreateForm" class="history-create-form">
         <div class="history-section-title">対応履歴作成</div>
 
@@ -10270,7 +10277,24 @@ async function loadHistoryRecords() {
   }
 }
 
+// 作業確認書ありのときだけ、対応履歴作成フォームを開閉できる。
+const historyFormToggle = document.getElementById("historyFormToggle");
+const historyFormToggleText = document.getElementById("historyFormToggleText");
+historyFormToggle.addEventListener("click", function () {
+  const form = document.getElementById("historyCreateForm");
+  const expanded = this.getAttribute("aria-expanded") !== "true";
+  form.style.display = expanded ? "block" : "none";
+  this.setAttribute("aria-expanded", String(expanded));
+  historyFormToggleText.textContent = expanded ? "▲ 非表示" : "▼ 表示";
+});
+
 async function openHistoryCreationScreen(withWorkConfirmation = false) {
+  historyFormToggle.style.display = withWorkConfirmation ? "flex" : "none";
+  historyFormToggle.setAttribute("aria-expanded", "true");
+  historyFormToggleText.textContent = "▲ 非表示";
+  document.getElementById("historyCreateForm").style.display = "block";
+  document.querySelector("#historyCreateForm > .history-section-title").style.display =
+    withWorkConfirmation ? "none" : "block";
   // 同じ対応履歴画面を使用し、作業確認書スペースだけを切り替える。
   document.getElementById("workConfirmationSpace").style.display =
     withWorkConfirmation ? "block" : "none";
