@@ -1535,6 +1535,26 @@
     line-height: 1.5;
   }
 
+    /* 作業確認書作成スペース：詳細項目は次工程で実装 */
+    .work-confirmation-space {
+      display: none;
+      margin-top: 28px;
+      padding: 24px 20px;
+      background: #f7fbf8;
+      border: 1px solid #cfe8d7;
+      border-top: 4px solid #00c853;
+      border-radius: 10px;
+    }
+    .work-confirmation-space .history-section-title {
+      margin-bottom: 12px;
+    }
+    .work-confirmation-guide {
+      margin: 0;
+      color: #666666;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
   .history-area {
     margin-top: 0;
     border-bottom: 1px solid #e2e2e2;
@@ -4064,6 +4084,12 @@
 </div>
         <div id="historyFormMessage" class="history-form-message" aria-live="polite"></div>
       </div>
+
+      <!-- 作業確認書ありを選択した場合のみ表示する共通画面内のスペース -->
+      <section id="workConfirmationSpace" class="work-confirmation-space" aria-labelledby="workConfirmationTitle">
+        <h2 id="workConfirmationTitle" class="history-section-title">作業確認書作成</h2>
+        <p class="work-confirmation-guide">作業確認書の入力項目・説明・電子署名は、次の工程で追加します。</p>
+      </section>
 
     </div>
   </div>
@@ -10244,7 +10270,10 @@ async function loadHistoryRecords() {
   }
 }
 
-async function openHistoryCreationScreen() {
+async function openHistoryCreationScreen(withWorkConfirmation = false) {
+  // 同じ対応履歴画面を使用し、作業確認書スペースだけを切り替える。
+  document.getElementById("workConfirmationSpace").style.display =
+    withWorkConfirmation ? "block" : "none";
   document.getElementById("staffScreen").style.display = "none";
   renderHistoryCustomerSummary();
   resetHistoryForm();
@@ -10277,7 +10306,12 @@ document
 
 document.getElementById("createResponseHistoryButton").addEventListener(
   "click",
-  openHistoryCreationScreen
+  function () { openHistoryCreationScreen(false); }
+);
+
+document.getElementById("createResponseHistoryAndWorkConfirmationButton").addEventListener(
+  "click",
+  function () { openHistoryCreationScreen(true); }
 );
 
 historyCreateForm.querySelectorAll(".history-multi-select").forEach(function (multiSelect) {
