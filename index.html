@@ -1578,14 +1578,76 @@
 
 
     /* ====================================== */
-    /* 作業確認書：タイヤ作業グループ */
+    /* 作業確認書：商品カテゴリ・タイヤ作業グループ */
     /* ====================================== */
+    .work-category-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .work-category-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 132px;
+      padding: 12px 16px;
+      color: #333333;
+      background: #f8faf8;
+      border: 1px solid #d6e4da;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .work-category-option:hover,
+    .work-category-option:has(input:checked) {
+      background: #eef9f1;
+      border-color: #00b84f;
+    }
+
+    .work-category-option:focus-within {
+      outline: 2px solid #00b84f;
+      outline-offset: 2px;
+    }
+
+    .work-category-option input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: #00b84f;
+    }
+
+    .oil-work-guide {
+      display: none;
+      margin-top: 20px;
+      padding: 15px 16px;
+      color: #555555;
+      background: #ffffff;
+      border: 1px solid #cfe8d7;
+      border-radius: 9px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .oil-work-guide.is-visible {
+      display: block;
+    }
+
     .tire-work-group {
+      display: none;
       margin-top: 22px;
       padding: 18px;
       background: #ffffff;
       border: 1px solid #cfe8d7;
       border-radius: 9px;
+    }
+
+    .tire-work-group.is-visible {
+      display: block;
     }
 
     .tire-work-group-title {
@@ -4375,9 +4437,20 @@
       <!-- 作業確認書ありを選択した場合のみ表示する共通画面内のスペース -->
       <section id="workConfirmationSpace" class="work-confirmation-space" aria-labelledby="workConfirmationTitle">
         <h2 id="workConfirmationTitle" class="history-section-title">作業確認書作成</h2>
-        <p class="work-confirmation-guide">商品を選び、単価と数量を確認してください。「その他（自由入力）」では作業名・単価・数量を手入力できます。</p>
+        <p class="work-confirmation-guide">作業する商品カテゴリを選択してください。タイヤでは「その他（自由入力）」を選ぶと、作業名・単価・数量を手入力できます。</p>
 
-        <div class="tire-work-group" aria-labelledby="tireWorkGroupTitle">
+        <div class="work-category-options" role="group" aria-label="商品カテゴリ">
+          <label class="work-category-option">
+            <input id="workCategoryTire" type="checkbox">
+            <span>タイヤ</span>
+          </label>
+          <label class="work-category-option">
+            <input id="workCategoryOil" type="checkbox">
+            <span>オイル</span>
+          </label>
+        </div>
+
+        <div id="tireWorkGroup" class="tire-work-group" aria-labelledby="tireWorkGroupTitle">
           <h3 id="tireWorkGroupTitle" class="tire-work-group-title">タイヤ作業</h3>
           <div id="tireWorkRows"></div>
           <div class="tire-group-footer">
@@ -4387,6 +4460,8 @@
             </div>
           </div>
         </div>
+
+        <div id="oilWorkGuide" class="oil-work-guide" role="status">オイル作業の入力欄は今後追加します。</div>
       </section>
 
   </div>
@@ -10588,6 +10663,8 @@ async function openHistoryCreationScreen(withWorkConfirmation = false) {
   // 同じ対応履歴画面を使用し、作業確認書スペースだけを切り替える。
   document.getElementById("workConfirmationSpace").style.display =
     withWorkConfirmation ? "block" : "none";
+  // 画面を開くたびにカテゴリ選択と明細を初期状態へ戻す。
+  resetWorkConfirmationForm();
   document.getElementById("staffScreen").style.display = "none";
   renderHistoryCustomerSummary();
   resetHistoryForm();
@@ -10788,6 +10865,10 @@ const TIRE_WORK_ITEMS = [
   { value: "other", label: "その他（自由入力）", price: null, custom: true }
 ];
 
+const workCategoryTire = document.getElementById("workCategoryTire");
+const workCategoryOil = document.getElementById("workCategoryOil");
+const tireWorkGroup = document.getElementById("tireWorkGroup");
+const oilWorkGuide = document.getElementById("oilWorkGuide");
 const tireWorkRows = document.getElementById("tireWorkRows");
 const addTireWorkRowButton = document.getElementById("addTireWorkRow");
 const tireSubtotal = document.getElementById("tireSubtotal");
@@ -11024,6 +11105,29 @@ function getTireWorkDetails() {
   });
 }
 
+function resetTireWorkRows() {
+  closeAllTireWorkMenus();
+  tireWorkRows.innerHTML = "";
+  addTireWorkRow();
+}
+
+function resetWorkConfirmationForm() {
+  workCategoryTire.checked = false;
+  workCategoryOil.checked = false;
+  tireWorkGroup.classList.remove("is-visible");
+  oilWorkGuide.classList.remove("is-visible");
+  resetTireWorkRows();
+}
+
+workCategoryTire.addEventListener("change", function () {
+  tireWorkGroup.classList.toggle("is-visible", this.checked);
+  if (!this.checked) resetTireWorkRows();
+});
+
+workCategoryOil.addEventListener("change", function () {
+  oilWorkGuide.classList.toggle("is-visible", this.checked);
+});
+
 addTireWorkRowButton.addEventListener("click", addTireWorkRow);
 document.addEventListener("click", function (event) {
   if (!event.target.closest(".tire-work-select")) {
@@ -11034,8 +11138,8 @@ document.addEventListener("keydown", function (event) {
   if (event.key === "Escape") closeAllTireWorkMenus();
 });
 
-// 初期表示は1行。最初の行は削除できない。
-addTireWorkRow();
+// 初期状態はカテゴリ未選択。タイヤにチェックすると1行目を表示する。
+resetWorkConfirmationForm();
 
 
   </script>
