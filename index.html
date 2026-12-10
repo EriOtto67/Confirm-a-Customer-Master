@@ -4143,7 +4143,17 @@
         </div>
         <div id="workTireOptions" class="work-tire-grid" hidden>
           <div class="work-tire-field"><label for="workTireService">タイヤ作業</label>
-            <select id="workTireService" disabled><option value="">作業を選択</option><option>タイヤ脱着</option><option>タイヤ交換</option><option>廃タイヤ</option></select>
+            <select id="workTireService" disabled>
+              <option value="">作業を選択</option>
+              <option value="tire_a" data-price="800">タイヤ脱着（Aサイズ）</option>
+              <option value="tire_b16" data-price="1000">タイヤ脱着（Bサイズ / 16インチ以下）</option>
+              <option value="tire_b17" data-price="1200">タイヤ脱着（Bサイズ / 17インチ以上）</option>
+              <option value="tire_c" data-price="1500">タイヤ脱着（Cサイズ）</option>
+              <option value="tire_d" data-price="2000">タイヤ脱着（Dサイズ）</option>
+              <option value="tire_free" data-price="">タイヤ脱着（フリー）</option>
+              <option value="tire_replace" data-price="">タイヤ交換</option>
+              <option value="tire_dispose" data-price="400">廃タイヤ</option>
+            </select>
           </div>
           <div class="work-tire-field"><label for="workTirePrice">単価（円）</label><input id="workTirePrice" type="number" min="0" step="1" inputmode="numeric" placeholder="0" disabled></div>
           <div class="work-tire-field"><label for="workTireQuantity">数量</label><input id="workTireQuantity" type="number" min="0" step="1" inputmode="numeric" placeholder="0" disabled></div>
@@ -10536,7 +10546,7 @@ historySubmitButton.addEventListener("click", submitHistoryForm);
 
 
   
-  // 作業確認書の試作：kintone連携・保存処理は追加しない
+  // 作業確認書：商品マスタ未連携の暫定単価表
   const tireCheck = document.getElementById('workTireCheck');
   const oilCheck = document.getElementById('workOilCheck');
   const tireOptions = document.getElementById('workTireOptions');
@@ -10556,8 +10566,16 @@ historySubmitButton.addEventListener("click", submitHistoryForm);
   }
   tireCheck.addEventListener('change', function() {
     tireOptions.hidden = !this.checked;
-    [tireService,tirePrice,tireQuantity].forEach(element => element.disabled = !this.checked);
+    [tireService,tireQuantity].forEach(element => element.disabled = !this.checked);
+    tirePrice.disabled = !this.checked;
     if (!this.checked) { tireService.value=''; tirePrice.value=''; tireQuantity.value=''; tireTotal.value=''; }
+  });
+  tireService.addEventListener('change', function() {
+    const option = this.selectedOptions[0];
+    const price = option ? option.dataset.price : '';
+    tirePrice.value = price || '';
+    tirePrice.readOnly = !!price || !this.value;
+    calculateTireTotal();
   });
   oilCheck.addEventListener('change', function() {
     document.getElementById('workOilNotice').hidden = !this.checked;
