@@ -1556,7 +1556,7 @@
     line-height: 1.5;
   }
 
-    /* 作業確認書作成 */
+    /* 作業確認書作成スペース：詳細項目は次工程で実装 */
     .work-confirmation-space {
       display: none;
       margin-top: 28px;
@@ -1565,317 +1565,15 @@
       border: 1px solid #cfe8d7;
       border-top: 4px solid #00c853;
       border-radius: 10px;
-      overflow: visible;
     }
     .work-confirmation-space .history-section-title {
       margin-bottom: 12px;
     }
-    .work-category-title {
-      margin: 18px 0 10px;
-      color: #333333;
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .work-category-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .work-category-option {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 120px;
-      padding: 11px 14px;
-      background: #ffffff;
-      border: 1px solid #cfd8d3;
-      border-radius: 7px;
-      color: #333333;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      user-select: none;
-    }
-    .work-category-option input {
-      width: 18px;
-      height: 18px;
+    .work-confirmation-guide {
       margin: 0;
-      accent-color: #00b84f;
-    }
-    .work-group {
-      display: none;
-      margin-top: 18px;
-      padding: 18px;
-      background: #ffffff;
-      border: 1px solid #cfe8d7;
-      border-radius: 9px;
-      overflow: visible;
-    }
-    .work-group-header {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .work-group-title {
-      margin: 0;
-      color: #00a849;
-      font-size: 18px;
-      font-weight: 700;
-    }
-    .work-reset-button {
-      flex-shrink: 0;
-      padding: 7px 14px;
-      color: #555555;
-      background: #ffffff;
-      border: 1px solid #bfc8c2;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .work-reset-button:hover,
-    .work-reset-button:focus-visible {
-      color: #ffffff;
-      background: #666666;
-      border-color: #666666;
-      outline: none;
-    }
-    .tire-work-rows {
-      display: grid;
-      gap: 14px;
-    }
-    .tire-work-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
-      gap: 10px;
-      align-items: end;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #e8eee9;
-      overflow: visible;
-    }
-    .tire-work-row:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-    .tire-work-field {
-      min-width: 0;
-    }
-    .tire-work-field label {
-      display: block;
-      margin-bottom: 6px;
-      color: #555555;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .tire-work-input,
-    .tire-work-select-button,
-    .tire-custom-work-input {
-      width: 100%;
-      height: 42px;
-      box-sizing: border-box;
-      padding: 8px 10px;
-      color: #333333;
-      background: #ffffff;
-      border: 1px solid #c8d1cb;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 14px;
-    }
-    .tire-work-input:focus,
-    .tire-custom-work-input:focus,
-    .tire-work-select-button:focus-visible {
-      border-color: #00b84f;
-      box-shadow: 0 0 0 2px rgba(0, 184, 79, 0.14);
-      outline: none;
-    }
-    .tire-work-input[readonly] {
-      background: #f2f5f3;
-      color: #555555;
-    }
-    .tire-work-select {
-      position: relative;
-      min-width: 0;
-    }
-    .tire-work-select.is-hidden {
-      display: none;
-    }
-    .tire-work-select-button {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: left;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-    }
-    .tire-work-select-text {
-      display: block;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .tire-work-select-arrow {
-      flex-shrink: 0;
       color: #666666;
-      font-size: 11px;
-    }
-    .tire-work-select-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0;
-      z-index: 30;
-      width: max-content;
-      min-width: max(100%, 430px);
-      max-width: min(620px, calc(100vw - 48px));
-      max-height: 300px;
-      margin: 0;
-      padding: 6px;
-      overflow-y: auto;
-      background: #ffffff;
-      border: 1px solid #bfc8c2;
-      border-radius: 7px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
-      list-style: none;
-    }
-    .tire-work-select.open .tire-work-select-menu {
-      display: block;
-    }
-    .tire-work-option {
-      width: 100%;
-      padding: 9px 11px;
-      color: #333333;
-      background: transparent;
-      border: 0;
-      border-radius: 5px;
-      font-family: inherit;
       font-size: 14px;
-      text-align: left;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .tire-work-option:hover,
-    .tire-work-option:focus-visible,
-    .tire-work-option.is-selected {
-      background: #e9f8ef;
-      outline: none;
-    }
-    .tire-custom-work {
-      display: none;
-      grid-template-columns: minmax(0, 1fr) 34px;
-      gap: 6px;
-    }
-    .tire-custom-work.is-visible {
-      display: grid;
-    }
-    .tire-custom-cancel,
-    .tire-row-delete {
-      height: 42px;
-      min-width: 34px;
-      padding: 0 8px;
-      color: #777777;
-      background: #ffffff;
-      border: 1px solid #c8d1cb;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 17px;
-      cursor: pointer;
-    }
-    .tire-custom-cancel:hover,
-    .tire-row-delete:hover {
-      color: #ffffff;
-      background: #d84a4a;
-      border-color: #d84a4a;
-    }
-    .tire-row-delete.is-hidden {
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .tire-work-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 16px;
-    }
-    .tire-add-row-button {
-      padding: 9px 15px;
-      color: #00a849;
-      background: #ffffff;
-      border: 1px solid #00b84f;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tire-add-row-button:hover {
-      color: #ffffff;
-      background: #00b84f;
-    }
-    .tire-group-total {
-      color: #333333;
-      font-size: 16px;
-      font-weight: 700;
-      text-align: right;
-      white-space: nowrap;
-    }
-    .tire-group-total strong {
-      color: #00a849;
-      font-size: 20px;
-    }
-    .oil-work-message {
-      display: none;
-      margin: 12px 0 0;
-      padding: 11px 14px;
-      color: #555555;
-      background: #ffffff;
-      border: 1px solid #dfe7e2;
-      border-radius: 7px;
-      font-size: 13px;
-    }
-    .tire-reset-message {
-      min-height: 18px;
-      margin: 8px 0 0;
-      color: #16803c;
-      font-size: 12px;
-      text-align: right;
-    }
-    @media (max-width: 760px) {
-      .tire-work-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .tire-row-delete {
-        grid-column: 2;
-        justify-self: end;
-      }
-      .tire-work-select-menu {
-        min-width: min(430px, calc(100vw - 64px));
-      }
-    }
-    @media (max-width: 520px) {
-      .work-group {
-        padding: 14px;
-      }
-      .tire-work-row {
-        grid-template-columns: 1fr;
-      }
-      .tire-row-delete {
-        grid-column: 1;
-        justify-self: end;
-      }
-      .tire-work-footer {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-      .tire-group-total {
-        width: 100%;
-      }
+      line-height: 1.8;
     }
 
   .history-area {
@@ -2014,7 +1712,345 @@
     }
   }
 
-</style>
+
+
+  /* ====================================== */
+  /* 作業確認書：タイヤ・オイル選択 */
+  /* ====================================== */
+  .work-confirmation-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .work-confirmation-check {
+    min-width: 132px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 16px;
+    color: #333333;
+    background: #ffffff;
+    border: 1px solid #cfe8d7;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .work-confirmation-check input {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: #00b84f;
+  }
+
+  .work-category-group {
+    margin-top: 22px;
+    padding: 18px;
+    background: #f7fbf8;
+    border: 1px solid #cfe8d7;
+    border-radius: 10px;
+  }
+
+  .work-category-group[hidden],
+  .tire-free-work[hidden],
+  .tire-work-picker[hidden] {
+    display: none !important;
+  }
+
+  .work-category-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .work-category-title {
+    margin: 0;
+    color: #00b84f;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .work-reset-button {
+    flex-shrink: 0;
+    padding: 7px 13px;
+    color: #555555;
+    background: #ffffff;
+    border: 1px solid #bdbdbd;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .work-reset-button:hover {
+    color: #00a447;
+    border-color: #00b84f;
+  }
+
+  .tire-lines-scroll {
+    width: 100%;
+    overflow: visible;
+    padding: 4px 4px 10px;
+  }
+
+  .tire-lines {
+    min-width: 0;
+  }
+
+  .tire-line-head,
+  .tire-line {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 34px;
+    gap: 9px;
+    align-items: end;
+  }
+
+  .tire-line-head {
+    margin-bottom: 7px;
+    color: #666666;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .tire-line {
+    position: relative;
+    margin-bottom: 11px;
+  }
+
+  .tire-field {
+    min-width: 0;
+  }
+
+  .tire-field-label {
+    display: none;
+    margin-bottom: 5px;
+    color: #666666;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .tire-input,
+  .tire-work-button,
+  .tire-free-work-input {
+    width: 100%;
+    height: 42px;
+    padding: 8px 10px;
+    color: #333333;
+    background: #ffffff;
+    border: 1px solid #d5d5d5;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .tire-input:focus,
+  .tire-work-button:focus,
+  .tire-free-work-input:focus {
+    border-color: #00b84f;
+    box-shadow: 0 0 0 3px rgba(0, 184, 79, 0.10);
+  }
+
+  .tire-input[readonly] {
+    color: #555555;
+    background: #f1f3f2;
+  }
+
+  .tire-work-picker {
+    position: relative;
+  }
+
+  .tire-work-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .tire-work-button-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tire-work-arrow {
+    flex-shrink: 0;
+    color: #00b84f;
+    font-size: 10px;
+  }
+
+  .tire-work-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    z-index: 700;
+    width: max-content;
+    min-width: 100%;
+    max-width: min(440px, calc(100vw - 54px));
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 6px;
+    background: #ffffff;
+    border: 1px solid #d5d5d5;
+    border-radius: 7px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  }
+
+  .tire-work-picker.open .tire-work-menu {
+    display: block;
+  }
+
+  .tire-work-option {
+    width: 100%;
+    display: block;
+    padding: 10px 12px;
+    color: #333333;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .tire-work-option:hover,
+  .tire-work-option:focus {
+    background: #f0f8f3;
+    outline: none;
+  }
+
+  .tire-free-work {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34px;
+    gap: 5px;
+  }
+
+  .tire-free-cancel,
+  .tire-delete-button {
+    width: 34px;
+    height: 42px;
+    padding: 0;
+    color: #777777;
+    background: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tire-delete-button {
+    align-self: end;
+    color: #c62828;
+    border-color: #e0b4b4;
+  }
+
+  .tire-delete-placeholder {
+    width: 34px;
+    height: 42px;
+  }
+
+  .tire-free-cancel:hover,
+  .tire-delete-button:hover {
+    background: #fff5f5;
+  }
+
+  .tire-group-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .tire-add-button {
+    min-width: 122px;
+    padding: 9px 15px;
+    color: #00a447;
+    background: #ffffff;
+    border: 1px solid #00b84f;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tire-add-button:hover {
+    color: #ffffff;
+    background: #00b84f;
+  }
+
+  .tire-subtotal {
+    color: #333333;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .tire-subtotal-value {
+    margin-left: 7px;
+    color: #00a447;
+    font-size: 21px;
+  }
+
+  .oil-work-note {
+    margin: 0;
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 600px) {
+    .work-category-group {
+      padding: 15px 12px;
+    }
+
+    .tire-lines-scroll {
+      overflow-x: auto;
+      overflow-y: visible;
+    }
+
+    .tire-lines {
+      min-width: 610px;
+    }
+
+    .tire-line-head {
+      display: none;
+    }
+
+    .tire-field-label {
+      display: block;
+    }
+
+    .tire-line {
+      align-items: end;
+    }
+
+    .tire-group-footer {
+      align-items: flex-end;
+    }
+
+    .tire-subtotal {
+      text-align: right;
+    }
+  }
+
+  </style>
   
 </head>
 
@@ -4420,38 +4456,56 @@
       </div>
     </section><!-- 対応履歴作成カード -->
 
+
       <!-- 作業確認書ありを選択した場合のみ表示する共通画面内のスペース -->
       <section id="workConfirmationSpace" class="work-confirmation-space" aria-labelledby="workConfirmationTitle">
         <h2 id="workConfirmationTitle" class="history-section-title">作業確認書作成</h2>
+        <p class="work-confirmation-guide">作業する項目を選択してください。タイヤ作業は明細行ごとに金額を計算できます。</p>
 
-        <div class="work-category-title">作業区分</div>
-        <div class="work-category-options" role="group" aria-label="作業区分">
-          <label class="work-category-option">
-            <input type="checkbox" id="tireCategoryCheckbox">
+        <div class="work-confirmation-options" aria-label="作業項目">
+          <label class="work-confirmation-check">
+            <input type="checkbox" id="tireWorkCheck">
             <span>タイヤ</span>
           </label>
-          <label class="work-category-option">
-            <input type="checkbox" id="oilCategoryCheckbox">
+          <label class="work-confirmation-check">
+            <input type="checkbox" id="oilWorkCheck">
             <span>オイル</span>
           </label>
         </div>
 
-        <section id="tireWorkGroup" class="work-group" aria-labelledby="tireWorkGroupTitle">
-          <div class="work-group-header">
-            <h3 id="tireWorkGroupTitle" class="work-group-title">タイヤ作業</h3>
-            <button type="button" id="tireWorkResetButton" class="work-reset-button">リセット</button>
+        <div id="tireWorkGroup" class="work-category-group" hidden>
+          <div class="work-category-header">
+            <h3 class="work-category-title">タイヤ作業</h3>
+            <button type="button" id="tireResetButton" class="work-reset-button">リセット</button>
           </div>
 
-          <div id="tireWorkRows" class="tire-work-rows"></div>
-
-          <div class="tire-work-footer">
-            <button type="button" id="tireAddRowButton" class="tire-add-row-button">＋ 行を追加</button>
-            <div class="tire-group-total">タイヤ合計：<strong id="tireGroupTotal">0円</strong></div>
+          <div class="tire-lines-scroll">
+            <div class="tire-lines">
+              <div class="tire-line-head" aria-hidden="true">
+                <span>タイヤ作業</span>
+                <span>単価</span>
+                <span>数量</span>
+                <span>合計額</span>
+                <span></span>
+              </div>
+              <div id="tireWorkLines"></div>
+            </div>
           </div>
-          <p id="tireResetMessage" class="tire-reset-message" aria-live="polite"></p>
-        </section>
 
-        <p id="oilWorkMessage" class="oil-work-message">オイル作業の入力欄は今後追加します。</p>
+          <div class="tire-group-footer">
+            <button type="button" id="tireAddLineButton" class="tire-add-button">＋ 行を追加</button>
+            <div class="tire-subtotal" aria-live="polite">
+              タイヤ合計<span id="tireSubtotal" class="tire-subtotal-value">0円</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="oilWorkGroup" class="work-category-group" hidden>
+          <div class="work-category-header">
+            <h3 class="work-category-title">オイル作業</h3>
+          </div>
+          <p class="oil-work-note">オイル作業の入力項目は、次の工程で追加します。</p>
+        </div>
       </section>
 
   </div>
@@ -10834,271 +10888,254 @@ async function submitHistoryForm() {
   }
 }
 
-// ========================================
-// 作業確認書：タイヤ作業
-// ========================================
-const TIRE_WORK_OPTIONS = [
-  { value: "tire-a", label: "タイヤ脱着（Aサイズ）", price: 800 },
-  { value: "tire-b16", label: "タイヤ脱着（Bサイズ / 16インチ以下）", price: 1000 },
-  { value: "tire-b17", label: "タイヤ脱着（Bサイズ / 17インチ以上）", price: 1200 },
-  { value: "tire-c", label: "タイヤ脱着（Cサイズ）", price: 1500 },
-  { value: "tire-d", label: "タイヤ脱着（Dサイズ）", price: 2000 },
-  { value: "tire-free", label: "タイヤ脱着（フリー）", manualPrice: true },
-  { value: "tire-change", label: "タイヤ交換", manualPrice: true },
-  { value: "waste-tire", label: "廃タイヤ", price: 400 },
-  { value: "other", label: "その他（自由入力）", manualPrice: true, customName: true }
-];
-
-const tireCategoryCheckbox = document.getElementById("tireCategoryCheckbox");
-const oilCategoryCheckbox = document.getElementById("oilCategoryCheckbox");
-const tireWorkGroup = document.getElementById("tireWorkGroup");
-const tireWorkRows = document.getElementById("tireWorkRows");
-const tireGroupTotal = document.getElementById("tireGroupTotal");
-const tireResetMessage = document.getElementById("tireResetMessage");
-const oilWorkMessage = document.getElementById("oilWorkMessage");
-
-function formatYen(value) {
-  const number = Number(value);
-  return Number.isFinite(number) ? number.toLocaleString("ja-JP") + "円" : "0円";
-}
-
-function getNumericValue(input) {
-  const number = Number(String(input.value).replace(/,/g, ""));
-  return Number.isFinite(number) && number >= 0 ? number : 0;
-}
-
-function closeAllTireMenus(except) {
-  tireWorkRows.querySelectorAll(".tire-work-select.open").forEach(function (select) {
-    if (select !== except) {
-      select.classList.remove("open");
-      select.querySelector(".tire-work-select-button").setAttribute("aria-expanded", "false");
-    }
-  });
-}
-
-function updateTireTotal() {
-  let groupTotal = 0;
-  tireWorkRows.querySelectorAll(".tire-work-row").forEach(function (row) {
-    const price = getNumericValue(row.querySelector(".tire-unit-price"));
-    const quantity = getNumericValue(row.querySelector(".tire-quantity"));
-    const amount = price * quantity;
-    const amountInput = row.querySelector(".tire-line-total");
-    amountInput.value = amount ? amount.toLocaleString("ja-JP") : "";
-    groupTotal += amount;
-  });
-  tireGroupTotal.textContent = formatYen(groupTotal);
-}
-
-function updateTireDeleteButtons() {
-  const rows = Array.from(tireWorkRows.querySelectorAll(".tire-work-row"));
-  rows.forEach(function (row, index) {
-    const deleteButton = row.querySelector(".tire-row-delete");
-    const isFirst = index === 0;
-    deleteButton.classList.toggle("is-hidden", isFirst);
-    deleteButton.tabIndex = isFirst ? -1 : 0;
-    deleteButton.setAttribute("aria-hidden", String(isFirst));
-  });
-}
-
-function resetTireRow(row) {
-  row.dataset.workValue = "";
-  row.dataset.workLabel = "";
-  const select = row.querySelector(".tire-work-select");
-  const selectButton = row.querySelector(".tire-work-select-button");
-  select.classList.remove("open", "is-hidden");
-  selectButton.setAttribute("aria-expanded", "false");
-  row.querySelector(".tire-work-select-text").textContent = "選択してください";
-  row.querySelectorAll(".tire-work-option").forEach(function (option) {
-    option.classList.remove("is-selected");
-  });
-  const custom = row.querySelector(".tire-custom-work");
-  custom.classList.remove("is-visible");
-  custom.querySelector(".tire-custom-work-input").value = "";
-  const priceInput = row.querySelector(".tire-unit-price");
-  priceInput.value = "";
-  priceInput.readOnly = true;
-  row.querySelector(".tire-quantity").value = "";
-  row.querySelector(".tire-line-total").value = "";
-}
-
-function chooseTireWork(row, option) {
-  row.dataset.workValue = option.value;
-  row.dataset.workLabel = option.label;
-  row.querySelector(".tire-work-select-text").textContent = option.label;
-  row.querySelectorAll(".tire-work-option").forEach(function (button) {
-    button.classList.toggle("is-selected", button.dataset.value === option.value);
-  });
-
-  const priceInput = row.querySelector(".tire-unit-price");
-  priceInput.readOnly = !option.manualPrice;
-  priceInput.value = option.price == null ? "" : String(option.price);
-
-  if (option.customName) {
-    row.querySelector(".tire-work-select").classList.add("is-hidden");
-    row.querySelector(".tire-custom-work").classList.add("is-visible");
-    row.querySelector(".tire-custom-work-input").focus();
-  }
-
-  closeAllTireMenus();
-  updateTireTotal();
-  if (option.manualPrice && !option.customName) priceInput.focus();
-}
-
-function createTireWorkRow() {
-  const row = document.createElement("div");
-  row.className = "tire-work-row";
-  row.dataset.workValue = "";
-  row.dataset.workLabel = "";
-
-  const optionButtons = TIRE_WORK_OPTIONS.map(function (option) {
-    return '<li role="none"><button type="button" class="tire-work-option" role="option" data-value="' +
-      option.value + '">' + option.label + "</button></li>";
-  }).join("");
-
-  row.innerHTML = `
-    <div class="tire-work-field">
-      <label>タイヤ作業</label>
-      <div class="tire-work-select">
-        <button type="button" class="tire-work-select-button" aria-haspopup="listbox" aria-expanded="false">
-          <span class="tire-work-select-text">選択してください</span>
-          <span class="tire-work-select-arrow" aria-hidden="true">▼</span>
-        </button>
-        <ul class="tire-work-select-menu" role="listbox">${optionButtons}</ul>
-      </div>
-      <div class="tire-custom-work">
-        <input type="text" class="tire-custom-work-input" placeholder="作業名を入力" aria-label="自由入力の作業名">
-        <button type="button" class="tire-custom-cancel" aria-label="自由入力を解除">×</button>
-      </div>
-    </div>
-    <div class="tire-work-field">
-      <label>単価</label>
-      <input type="number" class="tire-work-input tire-unit-price" min="0" step="1" inputmode="numeric" placeholder="0" readonly>
-    </div>
-    <div class="tire-work-field">
-      <label>数量</label>
-      <input type="number" class="tire-work-input tire-quantity" min="0" step="1" inputmode="decimal" placeholder="0">
-    </div>
-    <div class="tire-work-field">
-      <label>合計額</label>
-      <input type="text" class="tire-work-input tire-line-total" placeholder="0" readonly tabindex="-1">
-    </div>
-    <button type="button" class="tire-row-delete" aria-label="この行を削除">−</button>
-  `;
-
-  const select = row.querySelector(".tire-work-select");
-  const selectButton = row.querySelector(".tire-work-select-button");
-  selectButton.addEventListener("click", function (event) {
-    event.stopPropagation();
-    const willOpen = !select.classList.contains("open");
-    closeAllTireMenus(select);
-    select.classList.toggle("open", willOpen);
-    selectButton.setAttribute("aria-expanded", String(willOpen));
-    if (willOpen) {
-      const selected = select.querySelector(".tire-work-option.is-selected");
-      (selected || select.querySelector(".tire-work-option")).focus();
-    }
-  });
-
-  select.querySelectorAll(".tire-work-option").forEach(function (button) {
-    button.addEventListener("click", function () {
-      const option = TIRE_WORK_OPTIONS.find(function (item) {
-        return item.value === button.dataset.value;
-      });
-      chooseTireWork(row, option);
-    });
-    button.addEventListener("keydown", function (event) {
-      const options = Array.from(select.querySelectorAll(".tire-work-option"));
-      const index = options.indexOf(button);
-      if (event.key === "ArrowDown") {
-        event.preventDefault();
-        options[(index + 1) % options.length].focus();
-      } else if (event.key === "ArrowUp") {
-        event.preventDefault();
-        options[(index - 1 + options.length) % options.length].focus();
-      } else if (event.key === "Escape") {
-        event.preventDefault();
-        select.classList.remove("open");
-        selectButton.setAttribute("aria-expanded", "false");
-        selectButton.focus();
-      }
-    });
-  });
-
-  row.querySelector(".tire-custom-cancel").addEventListener("click", function () {
-    resetTireRow(row);
-    updateTireTotal();
-    row.querySelector(".tire-work-select-button").focus();
-  });
-  row.querySelector(".tire-custom-work-input").addEventListener("input", function () {
-    row.dataset.workLabel = this.value.trim();
-  });
-  row.querySelector(".tire-unit-price").addEventListener("input", updateTireTotal);
-  row.querySelector(".tire-quantity").addEventListener("input", updateTireTotal);
-  row.querySelector(".tire-row-delete").addEventListener("click", function () {
-    row.remove();
-    updateTireDeleteButtons();
-    updateTireTotal();
-  });
-
-  return row;
-}
-
-function addTireWorkRow(shouldFocus) {
-  const row = createTireWorkRow();
-  tireWorkRows.appendChild(row);
-  updateTireDeleteButtons();
-  if (shouldFocus) row.querySelector(".tire-work-select-button").focus();
-  return row;
-}
-
-function resetTireWorkGroup(showMessage) {
-  closeAllTireMenus();
-  tireWorkRows.replaceChildren();
-  addTireWorkRow(false);
-  updateTireTotal();
-  tireResetMessage.textContent = showMessage ? "タイヤ作業の入力内容をリセットしました。" : "";
-  if (showMessage) {
-    window.setTimeout(function () {
-      tireResetMessage.textContent = "";
-    }, 2500);
-  }
-}
-
-tireCategoryCheckbox.addEventListener("change", function () {
-  tireWorkGroup.style.display = this.checked ? "block" : "none";
-  if (this.checked) {
-    if (!tireWorkRows.children.length) resetTireWorkGroup(false);
-  } else {
-    resetTireWorkGroup(false);
-  }
-});
-
-oilCategoryCheckbox.addEventListener("change", function () {
-  oilWorkMessage.style.display = this.checked ? "block" : "none";
-});
-
-document.getElementById("tireAddRowButton").addEventListener("click", function () {
-  tireResetMessage.textContent = "";
-  addTireWorkRow(true);
-});
-
-document.getElementById("tireWorkResetButton").addEventListener("click", function () {
-  resetTireWorkGroup(true);
-  tireWorkRows.querySelector(".tire-work-select-button").focus();
-});
-
-document.addEventListener("click", function (event) {
-  if (!event.target.closest(".tire-work-select")) closeAllTireMenus();
-});
-
-tireWorkRows.addEventListener("keydown", function (event) {
-  if (event.key === "Escape") closeAllTireMenus();
-});
-
-resetTireWorkGroup(false);
-
 historySubmitButton.addEventListener("click", submitHistoryForm);
 
+
+  
+
+// ========================================
+// 作業確認書：タイヤ作業入力
+// ========================================
+const tireWorkOptions = [
+  { label: "タイヤ脱着（Aサイズ）", price: 800 },
+  { label: "タイヤ脱着（Bサイズ / 16インチ以下）", price: 1000 },
+  { label: "タイヤ脱着（Bサイズ / 17インチ以上）", price: 1200 },
+  { label: "タイヤ脱着（Cサイズ）", price: 1500 },
+  { label: "タイヤ脱着（Dサイズ）", price: 2000 },
+  { label: "タイヤ脱着（フリー）", price: null },
+  { label: "タイヤ交換", price: null },
+  { label: "廃タイヤ", price: 400 },
+  { label: "その他（自由入力）", price: null, freeWork: true }
+];
+
+const tireWorkCheck = document.getElementById("tireWorkCheck");
+const oilWorkCheck = document.getElementById("oilWorkCheck");
+const tireWorkGroup = document.getElementById("tireWorkGroup");
+const oilWorkGroup = document.getElementById("oilWorkGroup");
+const tireWorkLines = document.getElementById("tireWorkLines");
+const tireSubtotal = document.getElementById("tireSubtotal");
+
+function parseWorkAmount(value) {
+  const normalized = String(value ?? "").replace(/,/g, "").replace(/[^0-9]/g, "");
+  return normalized ? Number(normalized) : 0;
+}
+
+function formatWorkAmount(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return "";
+  return Math.max(0, Math.trunc(number)).toLocaleString("ja-JP");
+}
+
+function closeAllTireMenus(exceptPicker) {
+  tireWorkLines.querySelectorAll(".tire-work-picker.open").forEach(function (picker) {
+    if (picker !== exceptPicker) {
+      picker.classList.remove("open");
+      const button = picker.querySelector(".tire-work-button");
+      if (button) button.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+function updateTireSubtotal() {
+  const subtotal = Array.from(tireWorkLines.querySelectorAll(".tire-total-input"))
+    .reduce(function (sum, input) {
+      return sum + parseWorkAmount(input.value);
+    }, 0);
+  tireSubtotal.textContent = `${formatWorkAmount(subtotal)}円`;
+}
+
+function calculateTireLine(line) {
+  const price = parseWorkAmount(line.querySelector(".tire-price-input").value);
+  const quantity = Number(line.querySelector(".tire-quantity-input").value || 0);
+  const totalInput = line.querySelector(".tire-total-input");
+  totalInput.value = price > 0 && quantity > 0
+    ? formatWorkAmount(price * quantity)
+    : "";
+  updateTireSubtotal();
+}
+
+function resetSingleTireLine(line) {
+  const picker = line.querySelector(".tire-work-picker");
+  const freeWork = line.querySelector(".tire-free-work");
+  const buttonText = line.querySelector(".tire-work-button-text");
+  const priceInput = line.querySelector(".tire-price-input");
+
+  picker.hidden = false;
+  picker.classList.remove("open");
+  picker.querySelector(".tire-work-button").setAttribute("aria-expanded", "false");
+  freeWork.hidden = true;
+  freeWork.querySelector(".tire-free-work-input").value = "";
+  buttonText.textContent = "作業を選択";
+  priceInput.value = "";
+  priceInput.readOnly = true;
+  line.querySelector(".tire-quantity-input").value = "";
+  line.querySelector(".tire-total-input").value = "";
+  line.dataset.workName = "";
+  line.dataset.freeWork = "false";
+  updateTireSubtotal();
+}
+
+function createTireWorkLine(canDelete) {
+  const line = document.createElement("div");
+  line.className = "tire-line";
+  line.dataset.workName = "";
+  line.dataset.freeWork = "false";
+
+  const optionsHtml = tireWorkOptions.map(function (option, index) {
+    return `<button type="button" class="tire-work-option" role="option" data-option-index="${index}">${option.label}</button>`;
+  }).join("");
+
+  line.innerHTML = `
+    <div class="tire-field">
+      <span class="tire-field-label">タイヤ作業</span>
+      <div class="tire-work-picker">
+        <button type="button" class="tire-work-button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="tire-work-button-text">作業を選択</span>
+          <span class="tire-work-arrow">▼</span>
+        </button>
+        <div class="tire-work-menu" role="listbox">${optionsHtml}</div>
+      </div>
+      <div class="tire-free-work" hidden>
+        <input type="text" class="tire-free-work-input" placeholder="作業名を入力" autocomplete="off">
+        <button type="button" class="tire-free-cancel" aria-label="通常の選択に戻る">×</button>
+      </div>
+    </div>
+    <label class="tire-field">
+      <span class="tire-field-label">単価</span>
+      <input type="text" class="tire-input tire-price-input" inputmode="numeric" placeholder="0" readonly>
+    </label>
+    <label class="tire-field">
+      <span class="tire-field-label">数量</span>
+      <input type="number" class="tire-input tire-quantity-input" min="0" step="1" inputmode="numeric" placeholder="0">
+    </label>
+    <label class="tire-field">
+      <span class="tire-field-label">合計額</span>
+      <input type="text" class="tire-input tire-total-input" value="" placeholder="0" readonly>
+    </label>
+    ${canDelete
+      ? '<button type="button" class="tire-delete-button" aria-label="この行を削除">－</button>'
+      : '<span class="tire-delete-placeholder" aria-hidden="true"></span>'}
+  `;
+
+  const picker = line.querySelector(".tire-work-picker");
+  const pickerButton = line.querySelector(".tire-work-button");
+  const pickerText = line.querySelector(".tire-work-button-text");
+  const priceInput = line.querySelector(".tire-price-input");
+  const quantityInput = line.querySelector(".tire-quantity-input");
+  const freeWork = line.querySelector(".tire-free-work");
+  const freeWorkInput = line.querySelector(".tire-free-work-input");
+
+  pickerButton.addEventListener("click", function (event) {
+    event.stopPropagation();
+    const willOpen = !picker.classList.contains("open");
+    closeAllTireMenus(picker);
+    picker.classList.toggle("open", willOpen);
+    pickerButton.setAttribute("aria-expanded", String(willOpen));
+  });
+
+  line.querySelectorAll(".tire-work-option").forEach(function (optionButton) {
+    optionButton.addEventListener("click", function () {
+      const option = tireWorkOptions[Number(this.dataset.optionIndex)];
+      picker.classList.remove("open");
+      pickerButton.setAttribute("aria-expanded", "false");
+      line.dataset.workName = option.label;
+      line.dataset.freeWork = String(Boolean(option.freeWork));
+
+      if (option.freeWork) {
+        picker.hidden = true;
+        freeWork.hidden = false;
+        freeWorkInput.value = "";
+        priceInput.value = "";
+        priceInput.readOnly = false;
+        window.setTimeout(function () { freeWorkInput.focus(); }, 0);
+      } else {
+        pickerText.textContent = option.label;
+        picker.hidden = false;
+        freeWork.hidden = true;
+        priceInput.readOnly = option.price !== null;
+        priceInput.value = option.price === null ? "" : formatWorkAmount(option.price);
+        if (option.price === null) {
+          window.setTimeout(function () { priceInput.focus(); }, 0);
+        }
+      }
+      calculateTireLine(line);
+    });
+  });
+
+  freeWorkInput.addEventListener("input", function () {
+    line.dataset.workName = this.value.trim();
+  });
+
+  line.querySelector(".tire-free-cancel").addEventListener("click", function () {
+    resetSingleTireLine(line);
+    pickerButton.focus();
+  });
+
+  priceInput.addEventListener("input", function () {
+    if (this.readOnly) return;
+    const digits = this.value.replace(/[^0-9]/g, "");
+    this.value = digits ? formatWorkAmount(digits) : "";
+    calculateTireLine(line);
+  });
+
+  priceInput.addEventListener("blur", function () {
+    if (!this.readOnly && this.value) {
+      this.value = formatWorkAmount(parseWorkAmount(this.value));
+      calculateTireLine(line);
+    }
+  });
+
+  quantityInput.addEventListener("input", function () {
+    if (Number(this.value) < 0) this.value = "0";
+    calculateTireLine(line);
+  });
+
+  const deleteButton = line.querySelector(".tire-delete-button");
+  if (deleteButton) {
+    deleteButton.addEventListener("click", function () {
+      line.remove();
+      updateTireSubtotal();
+    });
+  }
+
+  return line;
+}
+
+function addTireWorkLine() {
+  tireWorkLines.appendChild(createTireWorkLine(tireWorkLines.children.length > 0));
+}
+
+function resetTireWorkGroup() {
+  closeAllTireMenus();
+  tireWorkLines.innerHTML = "";
+  addTireWorkLine();
+  updateTireSubtotal();
+}
+
+tireWorkCheck.addEventListener("change", function () {
+  tireWorkGroup.hidden = !this.checked;
+  if (this.checked && tireWorkLines.children.length === 0) {
+    addTireWorkLine();
+  }
+  if (!this.checked) {
+    resetTireWorkGroup();
+  }
+});
+
+oilWorkCheck.addEventListener("change", function () {
+  oilWorkGroup.hidden = !this.checked;
+});
+
+document.getElementById("tireAddLineButton").addEventListener("click", addTireWorkLine);
+document.getElementById("tireResetButton").addEventListener("click", resetTireWorkGroup);
+
+document.addEventListener("click", function (event) {
+  if (!event.target.closest(".tire-work-picker")) {
+    closeAllTireMenus();
+  }
+});
+
+resetTireWorkGroup();
 
   </script>
   
