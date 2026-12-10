@@ -2008,11 +2008,31 @@
     font-size: 21px;
   }
 
-  .oil-work-note {
+  .work-group-note {
     margin: 0;
     color: #666666;
     font-size: 14px;
     line-height: 1.7;
+  }
+
+  .work-category-scope-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .work-category-scope-item {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 5px 10px;
+    color: #176f3c;
+    background: #ffffff;
+    border: 1px solid #bfe2cb;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
   }
 
   @media (max-width: 600px) {
@@ -4460,29 +4480,45 @@
       <!-- 作業確認書ありを選択した場合のみ表示する共通画面内のスペース -->
       <section id="workConfirmationSpace" class="work-confirmation-space" aria-labelledby="workConfirmationTitle">
         <h2 id="workConfirmationTitle" class="history-section-title">作業確認書作成</h2>
-        <p class="work-confirmation-guide">作業する項目を選択してください。タイヤ作業は明細行ごとに金額を計算できます。</p>
+        <p class="work-confirmation-guide">作業グループを選択してください。kintoneの商品マスタは、各グループに対応する「作業区分」で絞り込みます。</p>
 
-        <div class="work-confirmation-options" aria-label="作業項目">
+        <div class="work-confirmation-options" aria-label="作業グループ">
           <label class="work-confirmation-check">
-            <input type="checkbox" id="tireWorkCheck">
+            <input type="checkbox" id="tireWorkCheck" data-work-group-key="tire">
             <span>タイヤ</span>
           </label>
           <label class="work-confirmation-check">
-            <input type="checkbox" id="oilWorkCheck">
-            <span>オイル</span>
+            <input type="checkbox" id="oilWorkCheck" data-work-group-key="oil">
+            <span>オイル関連</span>
+          </label>
+          <label class="work-confirmation-check">
+            <input type="checkbox" id="wiperWorkCheck" data-work-group-key="wiper">
+            <span>ワイパー</span>
+          </label>
+          <label class="work-confirmation-check">
+            <input type="checkbox" id="batteryWorkCheck" data-work-group-key="battery">
+            <span>バッテリー</span>
           </label>
         </div>
 
-        <div id="tireWorkGroup" class="work-category-group" hidden>
+        <div id="tireWorkGroup" class="work-category-group" data-work-group="tire" hidden>
           <div class="work-category-header">
             <h3 class="work-category-title">タイヤ作業</h3>
             <button type="button" id="tireResetButton" class="work-reset-button">リセット</button>
           </div>
 
+          <div class="work-category-scope-list" aria-label="対象となる作業区分">
+            <span class="work-category-scope-item">タイヤ脱着</span>
+            <span class="work-category-scope-item">タイヤ組替</span>
+            <span class="work-category-scope-item">タイヤ交換</span>
+            <span class="work-category-scope-item">タイヤ保管</span>
+            <span class="work-category-scope-item">その他タイヤ</span>
+          </div>
+
           <div class="tire-lines-scroll">
             <div class="tire-lines">
               <div class="tire-line-head" aria-hidden="true">
-                <span>タイヤ作業</span>
+                <span>作業名</span>
                 <span>単価</span>
                 <span>数量</span>
                 <span>合計額</span>
@@ -4500,11 +4536,36 @@
           </div>
         </div>
 
-        <div id="oilWorkGroup" class="work-category-group" hidden>
+        <div id="oilWorkGroup" class="work-category-group" data-work-group="oil" hidden>
           <div class="work-category-header">
-            <h3 class="work-category-title">オイル作業</h3>
+            <h3 class="work-category-title">オイル関連作業</h3>
           </div>
-          <p class="oil-work-note">オイル作業の入力項目は、次の工程で追加します。</p>
+          <p class="work-group-note">商品マスタから次の作業区分を取得するグループです。</p>
+          <div class="work-category-scope-list" aria-label="対象となる作業区分">
+            <span class="work-category-scope-item">オイル</span>
+            <span class="work-category-scope-item">X-PRIME</span>
+            <span class="work-category-scope-item">オイルエレメント</span>
+          </div>
+        </div>
+
+        <div id="wiperWorkGroup" class="work-category-group" data-work-group="wiper" hidden>
+          <div class="work-category-header">
+            <h3 class="work-category-title">ワイパー作業</h3>
+          </div>
+          <p class="work-group-note">商品マスタの作業区分「ワイパー」を取得するグループです。入力明細は次の工程で追加できます。</p>
+          <div class="work-category-scope-list" aria-label="対象となる作業区分">
+            <span class="work-category-scope-item">ワイパー</span>
+          </div>
+        </div>
+
+        <div id="batteryWorkGroup" class="work-category-group" data-work-group="battery" hidden>
+          <div class="work-category-header">
+            <h3 class="work-category-title">バッテリー作業</h3>
+          </div>
+          <p class="work-group-note">商品マスタの作業区分「バッテリー」を取得するグループです。入力明細は次の工程で追加できます。</p>
+          <div class="work-category-scope-list" aria-label="対象となる作業区分">
+            <span class="work-category-scope-item">バッテリー</span>
+          </div>
         </div>
       </section>
 
@@ -10894,24 +10955,103 @@ historySubmitButton.addEventListener("click", submitHistoryForm);
   
 
 // ========================================
+// 作業確認書：作業区分と画面グループの対応
+// ========================================
+// kintoneアプリ540のフィールドコード「作業区分」に登録されている値を、
+// 画面上の使いやすい4グループへまとめる。画面の「タイヤ」「オイル関連」は
+// kintoneへ送る作業区分そのものではなく、商品を絞り込むためのグループ名。
+const PRODUCT_MASTER_CONFIG = Object.freeze({
+  appId: 540,
+  fields: Object.freeze({
+    workCategory: "作業区分",
+    workName: "作業名",
+    unitPrice: "単価"
+  })
+});
+const WORK_CATEGORY_FIELD_CODE = PRODUCT_MASTER_CONFIG.fields.workCategory;
+const WORK_CATEGORY_GROUPS = Object.freeze({
+  tire: Object.freeze({
+    label: "タイヤ",
+    categories: Object.freeze([
+      "タイヤ脱着",
+      "タイヤ組替",
+      "タイヤ交換",
+      "タイヤ保管",
+      "その他タイヤ"
+    ])
+  }),
+  oil: Object.freeze({
+    label: "オイル関連",
+    categories: Object.freeze([
+      "オイル",
+      "X-PRIME",
+      "オイルエレメント"
+    ])
+  }),
+  wiper: Object.freeze({
+    label: "ワイパー",
+    categories: Object.freeze(["ワイパー"])
+  }),
+  battery: Object.freeze({
+    label: "バッテリー",
+    categories: Object.freeze(["バッテリー"])
+  })
+});
+
+function getWorkCategoriesForGroup(groupKey) {
+  const definition = WORK_CATEGORY_GROUPS[groupKey];
+  return definition ? Array.from(definition.categories) : [];
+}
+
+// Power Automateへ渡す絞り込み条件を作るときに利用できる。
+// 例: { fieldCode: "作業区分", values: ["タイヤ脱着", ...] }
+function getWorkCategoryFilter(groupKey) {
+  return {
+    fieldCode: WORK_CATEGORY_FIELD_CODE,
+    values: getWorkCategoriesForGroup(groupKey)
+  };
+}
+
+// 現在チェックされている画面グループと、対応する正確な作業区分を返す。
+function getSelectedWorkCategoryFilters() {
+  return Array.from(document.querySelectorAll("[data-work-group-key]:checked"))
+    .map(function (checkbox) {
+      const groupKey = checkbox.dataset.workGroupKey;
+      return {
+        groupKey,
+        groupLabel: WORK_CATEGORY_GROUPS[groupKey].label,
+        ...getWorkCategoryFilter(groupKey)
+      };
+    });
+}
+
+// ========================================
 // 作業確認書：タイヤ作業入力
 // ========================================
+// 現在の固定選択肢にも正確な作業区分を保持する。
+// 商品マスタ連携後は、アプリ540から取得した作業名・単価・作業区分で置き換える。
 const tireWorkOptions = [
-  { label: "タイヤ脱着（Aサイズ）", price: 800 },
-  { label: "タイヤ脱着（Bサイズ / 16インチ以下）", price: 1000 },
-  { label: "タイヤ脱着（Bサイズ / 17インチ以上）", price: 1200 },
-  { label: "タイヤ脱着（Cサイズ）", price: 1500 },
-  { label: "タイヤ脱着（Dサイズ）", price: 2000 },
-  { label: "タイヤ脱着（フリー）", price: null },
-  { label: "タイヤ交換", price: null },
-  { label: "廃タイヤ", price: 400 },
-  { label: "その他（自由入力）", price: null, freeWork: true }
+  { label: "タイヤ脱着（Aサイズ）", price: 800, workCategory: "タイヤ脱着" },
+  { label: "タイヤ脱着（Bサイズ / 16インチ以下）", price: 1000, workCategory: "タイヤ脱着" },
+  { label: "タイヤ脱着（Bサイズ / 17インチ以上）", price: 1200, workCategory: "タイヤ脱着" },
+  { label: "タイヤ脱着（Cサイズ）", price: 1500, workCategory: "タイヤ脱着" },
+  { label: "タイヤ脱着（Dサイズ）", price: 2000, workCategory: "タイヤ脱着" },
+  { label: "タイヤ脱着（フリー）", price: null, workCategory: "タイヤ脱着" },
+  { label: "タイヤ交換", price: null, workCategory: "タイヤ交換" },
+  // 廃タイヤは商品マスタ上で複数の作業区分に存在するため、
+  // 固定版では区分を決め打ちせず、商品マスタ連携時にレコードの値を採用する。
+  { label: "廃タイヤ", price: 400, workCategory: "" },
+  { label: "その他（自由入力）", price: null, freeWork: true, workCategory: "その他タイヤ" }
 ];
 
 const tireWorkCheck = document.getElementById("tireWorkCheck");
 const oilWorkCheck = document.getElementById("oilWorkCheck");
+const wiperWorkCheck = document.getElementById("wiperWorkCheck");
+const batteryWorkCheck = document.getElementById("batteryWorkCheck");
 const tireWorkGroup = document.getElementById("tireWorkGroup");
 const oilWorkGroup = document.getElementById("oilWorkGroup");
+const wiperWorkGroup = document.getElementById("wiperWorkGroup");
+const batteryWorkGroup = document.getElementById("batteryWorkGroup");
 const tireWorkLines = document.getElementById("tireWorkLines");
 const tireSubtotal = document.getElementById("tireSubtotal");
 
@@ -10971,6 +11111,7 @@ function resetSingleTireLine(line) {
   line.querySelector(".tire-quantity-input").value = "";
   line.querySelector(".tire-total-input").value = "";
   line.dataset.workName = "";
+  line.dataset.workCategory = "";
   line.dataset.freeWork = "false";
   updateTireSubtotal();
 }
@@ -10979,6 +11120,7 @@ function createTireWorkLine(canDelete) {
   const line = document.createElement("div");
   line.className = "tire-line";
   line.dataset.workName = "";
+  line.dataset.workCategory = "";
   line.dataset.freeWork = "false";
 
   const optionsHtml = tireWorkOptions.map(function (option, index) {
@@ -10987,7 +11129,7 @@ function createTireWorkLine(canDelete) {
 
   line.innerHTML = `
     <div class="tire-field">
-      <span class="tire-field-label">タイヤ作業</span>
+      <span class="tire-field-label">作業名</span>
       <div class="tire-work-picker">
         <button type="button" class="tire-work-button" aria-haspopup="listbox" aria-expanded="false">
           <span class="tire-work-button-text">作業を選択</span>
@@ -11039,6 +11181,7 @@ function createTireWorkLine(canDelete) {
       picker.classList.remove("open");
       pickerButton.setAttribute("aria-expanded", "false");
       line.dataset.workName = option.label;
+      line.dataset.workCategory = option.workCategory || "";
       line.dataset.freeWork = String(Boolean(option.freeWork));
 
       if (option.freeWork) {
@@ -11101,6 +11244,23 @@ function createTireWorkLine(canDelete) {
   return line;
 }
 
+function getTireWorkItems() {
+  return Array.from(tireWorkLines.querySelectorAll(".tire-line"))
+    .map(function (line) {
+      return {
+        workCategory: line.dataset.workCategory || "",
+        workName: line.dataset.workName || "",
+        unitPrice: parseWorkAmount(line.querySelector(".tire-price-input").value),
+        quantity: Number(line.querySelector(".tire-quantity-input").value || 0),
+        totalAmount: parseWorkAmount(line.querySelector(".tire-total-input").value),
+        freeWork: line.dataset.freeWork === "true"
+      };
+    })
+    .filter(function (item) {
+      return item.workName || item.unitPrice || item.quantity || item.totalAmount;
+    });
+}
+
 function addTireWorkLine() {
   tireWorkLines.appendChild(createTireWorkLine(tireWorkLines.children.length > 0));
 }
@@ -11112,8 +11272,12 @@ function resetTireWorkGroup() {
   updateTireSubtotal();
 }
 
+function setWorkGroupVisibility(checkbox, groupElement) {
+  groupElement.hidden = !checkbox.checked;
+}
+
 tireWorkCheck.addEventListener("change", function () {
-  tireWorkGroup.hidden = !this.checked;
+  setWorkGroupVisibility(this, tireWorkGroup);
   if (this.checked && tireWorkLines.children.length === 0) {
     addTireWorkLine();
   }
@@ -11122,8 +11286,26 @@ tireWorkCheck.addEventListener("change", function () {
   }
 });
 
-oilWorkCheck.addEventListener("change", function () {
-  oilWorkGroup.hidden = !this.checked;
+[
+  [oilWorkCheck, oilWorkGroup],
+  [wiperWorkCheck, wiperWorkGroup],
+  [batteryWorkCheck, batteryWorkGroup]
+].forEach(function (binding) {
+  const checkbox = binding[0];
+  const groupElement = binding[1];
+  checkbox.addEventListener("change", function () {
+    setWorkGroupVisibility(checkbox, groupElement);
+  });
+});
+
+// 将来の商品マスタ取得・作業確認書保存処理から利用できるように公開する。
+window.workCategoryConfig = Object.freeze({
+  productMaster: PRODUCT_MASTER_CONFIG,
+  fieldCode: WORK_CATEGORY_FIELD_CODE,
+  groups: WORK_CATEGORY_GROUPS,
+  getFilter: getWorkCategoryFilter,
+  getSelectedFilters: getSelectedWorkCategoryFilters,
+  getTireItems: getTireWorkItems
 });
 
 document.getElementById("tireAddLineButton").addEventListener("click", addTireWorkLine);
