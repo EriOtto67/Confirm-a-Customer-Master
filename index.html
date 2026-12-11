@@ -2377,44 +2377,60 @@
       display: block;
     }
 
-        .work-receipt-guide {
+            .work-receipt-guide {
       margin-top: 6px;
       text-align: left;
     }
   }
 
   /* ====================================== */
-  /* 作業明細一覧カード専用：青色デザイン */
+  /* 作業明細一覧：Excel風ブルーデザイン */
   /* ====================================== */
 
-  /* カード上部の線 */
+  /* カード上部の青線 */
   .work-receipt-card {
-    border-top-color: #1976d2;
+    border-top: 5px solid #4472C4;
   }
 
-  /* 作業明細一覧のタイトル */
+  /* カードタイトル */
   .work-receipt-title {
-    color: #1976d2;
+    color: #4472C4;
   }
 
-  /* レシート本体 */
+  /* レシート本体は白背景 */
   .work-receipt-paper {
-    background: #f8fbff;
-    border-color: #bbdefb;
+    background: #ffffff;
+    border: 1px solid #4472C4;
   }
 
-  /* 表の見出し */
+  /* 表全体 */
+  .work-receipt-table {
+    border-collapse: collapse;
+    background: #ffffff;
+  }
+
+  /* 見出し：濃い青背景＋白文字 */
   .work-receipt-table thead th {
-    color: #1565c0;
-    background: #e3f2fd;
+    background: #4472C4;
+    color: #ffffff;
+    border-bottom: 1px solid #4472C4;
+  }
+
+  /* 明細行：白背景＋青い罫線 */
+  .work-receipt-table tbody td {
+    background: #ffffff;
+    color: #333333;
+    border-bottom: 1px solid #8EA9DB;
   }
 
   /* 全作業合計 */
   .work-receipt-table tfoot th,
   .work-receipt-table tfoot td {
-    color: #1565c0;
-    background: #e3f2fd;
-    border-top-color: #1976d2;
+    background: #ffffff;
+    color: #2F5597;
+    border-top: 2px solid #4472C4;
+    border-bottom: 2px solid #4472C4;
+    font-weight: 800;
   }
 
   </style>
