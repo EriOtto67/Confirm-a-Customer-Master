@@ -11126,7 +11126,7 @@ const workGroupDefinitions = {
 };
 
 // 商品マスタ取得用フロー。GitHub反映前に実際のHTTP POST URLへ置換してください。
-const PRODUCT_MASTER_API_URL = "ここにGet Product MasterのHTTP POST URLを貼り付ける";
+const PRODUCT_MASTER_API_URL = "https://default1a2cf14ad33440fe9e6c8e9728b84d.0d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/b7b4b0a4036a49238376ba6431160992/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=KtHlRh6tI4yaxjnTz9E4yNN_vRAJNe-NG_Vp0WaeX_w";
 const productMasterCache = new Map();
 
 async function fetchProductMaster(groupId, category) {
