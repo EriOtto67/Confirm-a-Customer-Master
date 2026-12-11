@@ -11264,6 +11264,11 @@ historySubmitButton.addEventListener("click", submitHistoryForm);
 // ========================================
 // 作業確認書：大区分・中区分・明細入力
 // ========================================
+
+// 商品マスタ取得用 Power Automate
+const PRODUCT_MASTER_API_URL =
+  "https://default1a2cf14ad33440fe9e6c8e9728b84d.0d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/b7b4b0a4036a49238376ba6431160992/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=KtHlRh6tI4yaxjnTz9E4yNN_vRAJNe-NG_Vp0WaeX_w";
+
 // kintone 商品マスタ（アプリ540）との対応
 // 大区分：作業グループ / 中区分：作業区分 / 作業名：作業名 / 単価：単価
 const workGroupDefinitions = {
