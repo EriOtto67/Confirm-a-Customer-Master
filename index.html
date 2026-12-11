@@ -2247,11 +2247,17 @@
 
   .work-receipt-table {
     width: 100%;
-    min-width: 620px;
+    min-width: 0;
+    table-layout: fixed;
     border-collapse: collapse;
     color: #333333;
     font-size: 14px;
     font-variant-numeric: tabular-nums;
+  }
+
+.work-receipt-table th,
+.work-receipt-table td {
+    overflow-wrap: anywhere;
   }
 
   .work-receipt-table th,
