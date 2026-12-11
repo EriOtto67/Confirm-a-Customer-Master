@@ -1715,7 +1715,7 @@
 
 
   /* ====================================== */
-  /* 作業確認書：タイヤ・オイル選択 */
+  /* 作業確認書：大区分・中区分・明細入力 */
   /* ====================================== */
   .work-confirmation-options {
     display: flex;
@@ -1725,7 +1725,7 @@
   }
 
   .work-confirmation-check {
-    min-width: 132px;
+    min-width: 152px;
     display: flex;
     align-items: center;
     gap: 9px;
@@ -1739,6 +1739,12 @@
     cursor: pointer;
   }
 
+  .work-confirmation-check:has(input:checked) {
+    color: #00883b;
+    background: #f0f8f3;
+    border-color: #00b84f;
+  }
+
   .work-confirmation-check input {
     width: 19px;
     height: 19px;
@@ -1746,7 +1752,7 @@
     accent-color: #00b84f;
   }
 
-  .work-category-group {
+  .work-group-panel {
     margin-top: 22px;
     padding: 18px;
     background: #f7fbf8;
@@ -1754,21 +1760,27 @@
     border-radius: 10px;
   }
 
-  .work-category-group[hidden],
-  .tire-free-work[hidden],
-  .tire-work-picker[hidden] {
+  .work-group-panel[hidden],
+  .work-free-name[hidden],
+  .work-name-picker[hidden] {
     display: none !important;
   }
 
-  .work-category-header {
+  .work-group-header,
+  .work-detail-header,
+  .work-detail-footer,
+  .work-group-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+  }
+
+  .work-group-header {
     margin-bottom: 16px;
   }
 
-  .work-category-title {
+  .work-group-title {
     margin: 0;
     color: #00b84f;
     font-size: 19px;
@@ -1793,41 +1805,142 @@
     border-color: #00b84f;
   }
 
-  .tire-lines-scroll {
+  .work-detail-card {
+    margin-top: 14px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #d7e8dc;
+    border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  }
+
+  .work-detail-card:first-child {
+    margin-top: 0;
+  }
+
+  .work-detail-header {
+    margin-bottom: 12px;
+  }
+
+  .work-detail-title {
+    margin: 0;
+    color: #444444;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .work-delete-detail-button {
+    padding: 6px 10px;
+    color: #c62828;
+    background: #ffffff;
+    border: 1px solid #e0b4b4;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .work-delete-detail-button:hover {
+    background: #fff5f5;
+  }
+
+  .work-delete-detail-button[hidden] {
+    display: none;
+  }
+
+  .work-category-guide {
+    margin: 0 0 9px;
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .work-category-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .work-category-button {
+    padding: 8px 13px;
+    color: #555555;
+    background: #ffffff;
+    border: 1px solid #bfc8c2;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .work-category-button:hover {
+    color: #00883b;
+    border-color: #00b84f;
+  }
+
+  .work-category-button.is-selected {
+    color: #ffffff;
+    background: #00b84f;
+    border-color: #00b84f;
+  }
+
+  .work-category-status {
+    min-height: 22px;
+    margin: 0 0 10px;
+    padding: 7px 10px;
+    color: #666666;
+    background: #f5f7f5;
+    border-left: 3px solid #b9c8bd;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .work-category-status.has-selection {
+    color: #007a35;
+    background: #f0f8f3;
+    border-left-color: #00b84f;
+    font-weight: 700;
+  }
+
+  .work-lines-scroll {
     width: 100%;
     overflow: visible;
     padding: 4px 4px 10px;
   }
 
-  .tire-lines {
+  .work-lines {
     min-width: 0;
   }
 
-  .tire-line-head,
-  .tire-line {
+  .work-line-head,
+  .work-line {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr)) 34px;
     gap: 9px;
     align-items: end;
   }
 
-  .tire-line-head {
+  .work-line-head {
     margin-bottom: 7px;
     color: #666666;
     font-size: 12px;
     font-weight: 700;
   }
 
-  .tire-line {
+  .work-line {
     position: relative;
     margin-bottom: 11px;
   }
 
-  .tire-field {
+  .work-field {
     min-width: 0;
   }
 
-  .tire-field-label {
+  .work-field-label {
     display: none;
     margin-bottom: 5px;
     color: #666666;
@@ -1835,9 +1948,9 @@
     font-weight: 700;
   }
 
-  .tire-input,
-  .tire-work-button,
-  .tire-free-work-input {
+  .work-input,
+  .work-name-button,
+  .work-free-name-input {
     width: 100%;
     height: 42px;
     padding: 8px 10px;
@@ -1850,23 +1963,23 @@
     outline: none;
   }
 
-  .tire-input:focus,
-  .tire-work-button:focus,
-  .tire-free-work-input:focus {
+  .work-input:focus,
+  .work-name-button:focus,
+  .work-free-name-input:focus {
     border-color: #00b84f;
     box-shadow: 0 0 0 3px rgba(0, 184, 79, 0.10);
   }
 
-  .tire-input[readonly] {
+  .work-input[readonly] {
     color: #555555;
     background: #f1f3f2;
   }
 
-  .tire-work-picker {
+  .work-name-picker {
     position: relative;
   }
 
-  .tire-work-button {
+  .work-name-button {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1875,20 +1988,20 @@
     cursor: pointer;
   }
 
-  .tire-work-button-text {
+  .work-name-button-text {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .tire-work-arrow {
+  .work-name-arrow {
     flex-shrink: 0;
     color: #00b84f;
     font-size: 10px;
   }
 
-  .tire-work-menu {
+  .work-name-menu {
     display: none;
     position: absolute;
     top: calc(100% + 5px);
@@ -1896,7 +2009,7 @@
     z-index: 700;
     width: max-content;
     min-width: 100%;
-    max-width: min(440px, calc(100vw - 54px));
+    max-width: min(480px, calc(100vw - 54px));
     max-height: 320px;
     overflow-y: auto;
     padding: 6px;
@@ -1906,11 +2019,11 @@
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
   }
 
-  .tire-work-picker.open .tire-work-menu {
+  .work-name-picker.open .work-name-menu {
     display: block;
   }
 
-  .tire-work-option {
+  .work-name-option {
     width: 100%;
     display: block;
     padding: 10px 12px;
@@ -1926,20 +2039,20 @@
     cursor: pointer;
   }
 
-  .tire-work-option:hover,
-  .tire-work-option:focus {
+  .work-name-option:hover,
+  .work-name-option:focus {
     background: #f0f8f3;
     outline: none;
   }
 
-  .tire-free-work {
+  .work-free-name {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 34px;
     gap: 5px;
   }
 
-  .tire-free-cancel,
-  .tire-delete-button {
+  .work-free-cancel,
+  .work-delete-line-button {
     width: 34px;
     height: 42px;
     padding: 0;
@@ -1953,31 +2066,28 @@
     cursor: pointer;
   }
 
-  .tire-delete-button {
+  .work-delete-line-button {
     align-self: end;
     color: #c62828;
     border-color: #e0b4b4;
   }
 
-  .tire-delete-placeholder {
+  .work-delete-line-placeholder {
     width: 34px;
     height: 42px;
   }
 
-  .tire-free-cancel:hover,
-  .tire-delete-button:hover {
+  .work-free-cancel:hover,
+  .work-delete-line-button:hover {
     background: #fff5f5;
   }
 
-  .tire-group-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+  .work-detail-footer {
     margin-top: 8px;
   }
 
-  .tire-add-button {
+  .work-add-line-button,
+  .work-add-detail-button {
     min-width: 122px;
     padding: 9px 15px;
     color: #00a447;
@@ -1990,82 +2100,94 @@
     cursor: pointer;
   }
 
-  .tire-add-button:hover {
+  .work-add-line-button:hover,
+  .work-add-detail-button:hover {
     color: #ffffff;
     background: #00b84f;
   }
 
-  .tire-subtotal {
+  .work-add-line-button:disabled {
+    color: #999999;
+    background: #f1f1f1;
+    border-color: #cccccc;
+    cursor: not-allowed;
+  }
+
+  .work-detail-subtotal,
+  .work-group-subtotal {
     color: #333333;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 700;
     white-space: nowrap;
   }
 
-  .tire-subtotal-value {
+  .work-detail-subtotal-value,
+  .work-group-subtotal-value {
     margin-left: 7px;
     color: #00a447;
+    font-size: 18px;
+  }
+
+  .work-group-footer {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #cfe0d4;
+  }
+
+  .work-group-subtotal {
+    font-size: 16px;
+  }
+
+  .work-group-subtotal-value {
     font-size: 21px;
   }
 
-  .work-group-note {
-    margin: 0;
-    color: #666666;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  .work-category-scope-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  .work-category-scope-item {
-    display: inline-flex;
-    align-items: center;
-    min-height: 30px;
-    padding: 5px 10px;
-    color: #176f3c;
-    background: #ffffff;
-    border: 1px solid #bfe2cb;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-  }
-
   @media (max-width: 600px) {
-    .work-category-group {
+    .work-confirmation-options {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .work-confirmation-check {
+      width: 100%;
+    }
+
+    .work-group-panel {
       padding: 15px 12px;
     }
 
-    .tire-lines-scroll {
+    .work-detail-card {
+      padding: 14px 10px;
+    }
+
+    .work-lines-scroll {
       overflow-x: auto;
       overflow-y: visible;
     }
 
-    .tire-lines {
+    .work-lines {
       min-width: 610px;
     }
 
-    .tire-line-head {
+    .work-line-head {
       display: none;
     }
 
-    .tire-field-label {
+    .work-field-label {
       display: block;
     }
 
-    .tire-line {
+    .work-line {
       align-items: end;
     }
 
-    .tire-group-footer {
+    .work-detail-footer,
+    .work-group-footer {
       align-items: flex-end;
     }
 
-    .tire-subtotal {
+    .work-detail-subtotal,
+    .work-group-subtotal {
       text-align: right;
     }
   }
@@ -4480,93 +4602,64 @@
       <!-- 作業確認書ありを選択した場合のみ表示する共通画面内のスペース -->
       <section id="workConfirmationSpace" class="work-confirmation-space" aria-labelledby="workConfirmationTitle">
         <h2 id="workConfirmationTitle" class="history-section-title">作業確認書作成</h2>
-        <p class="work-confirmation-guide">作業グループを選択してください。kintoneの商品マスタは、各グループに対応する「作業区分」で絞り込みます。</p>
+        <p class="work-confirmation-guide">大区分にチェックを入れ、中区分を選択してください。「行追加」は同じ明細内、「明細追加」は同じ大区分内に追加します。</p>
 
         <div class="work-confirmation-options" aria-label="作業グループ">
           <label class="work-confirmation-check">
-            <input type="checkbox" id="tireWorkCheck" data-work-group-key="tire">
-            <span>タイヤ</span>
+            <input type="checkbox" class="work-group-check" data-group-id="tire">
+            <span>タイヤ関連</span>
           </label>
           <label class="work-confirmation-check">
-            <input type="checkbox" id="oilWorkCheck" data-work-group-key="oil">
+            <input type="checkbox" class="work-group-check" data-group-id="oil">
             <span>オイル関連</span>
           </label>
           <label class="work-confirmation-check">
-            <input type="checkbox" id="wiperWorkCheck" data-work-group-key="wiper">
-            <span>ワイパー</span>
-          </label>
-          <label class="work-confirmation-check">
-            <input type="checkbox" id="batteryWorkCheck" data-work-group-key="battery">
-            <span>バッテリー</span>
+            <input type="checkbox" class="work-group-check" data-group-id="accessory">
+            <span>アクセサリー関連</span>
           </label>
         </div>
 
-        <div id="tireWorkGroup" class="work-category-group" data-work-group="tire" hidden>
-          <div class="work-category-header">
-            <h3 class="work-category-title">タイヤ作業</h3>
-            <button type="button" id="tireResetButton" class="work-reset-button">リセット</button>
+        <section id="workGroup-tire" class="work-group-panel" data-group-id="tire" hidden>
+          <div class="work-group-header">
+            <h3 class="work-group-title">タイヤ関連</h3>
+            <button type="button" class="work-reset-button" data-reset-group="tire">リセット</button>
           </div>
-
-          <div class="work-category-scope-list" aria-label="対象となる作業区分">
-            <span class="work-category-scope-item">タイヤ脱着</span>
-            <span class="work-category-scope-item">タイヤ組替</span>
-            <span class="work-category-scope-item">タイヤ交換</span>
-            <span class="work-category-scope-item">タイヤ保管</span>
-            <span class="work-category-scope-item">その他タイヤ</span>
-          </div>
-
-          <div class="tire-lines-scroll">
-            <div class="tire-lines">
-              <div class="tire-line-head" aria-hidden="true">
-                <span>作業名</span>
-                <span>単価</span>
-                <span>数量</span>
-                <span>合計額</span>
-                <span></span>
-              </div>
-              <div id="tireWorkLines"></div>
+          <div id="workDetails-tire" class="work-details"></div>
+          <div class="work-group-footer">
+            <button type="button" class="work-add-detail-button" data-add-detail="tire">＋ 明細追加</button>
+            <div class="work-group-subtotal" aria-live="polite">
+              タイヤ関連合計<span id="workSubtotal-tire" class="work-group-subtotal-value">0円</span>
             </div>
           </div>
+        </section>
 
-          <div class="tire-group-footer">
-            <button type="button" id="tireAddLineButton" class="tire-add-button">＋ 行を追加</button>
-            <div class="tire-subtotal" aria-live="polite">
-              タイヤ合計<span id="tireSubtotal" class="tire-subtotal-value">0円</span>
+        <section id="workGroup-oil" class="work-group-panel" data-group-id="oil" hidden>
+          <div class="work-group-header">
+            <h3 class="work-group-title">オイル関連</h3>
+            <button type="button" class="work-reset-button" data-reset-group="oil">リセット</button>
+          </div>
+          <div id="workDetails-oil" class="work-details"></div>
+          <div class="work-group-footer">
+            <button type="button" class="work-add-detail-button" data-add-detail="oil">＋ 明細追加</button>
+            <div class="work-group-subtotal" aria-live="polite">
+              オイル関連合計<span id="workSubtotal-oil" class="work-group-subtotal-value">0円</span>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div id="oilWorkGroup" class="work-category-group" data-work-group="oil" hidden>
-          <div class="work-category-header">
-            <h3 class="work-category-title">オイル関連作業</h3>
+        <section id="workGroup-accessory" class="work-group-panel" data-group-id="accessory" hidden>
+          <div class="work-group-header">
+            <h3 class="work-group-title">アクセサリー関連</h3>
+            <button type="button" class="work-reset-button" data-reset-group="accessory">リセット</button>
           </div>
-          <p class="work-group-note">商品マスタから次の作業区分を取得するグループです。</p>
-          <div class="work-category-scope-list" aria-label="対象となる作業区分">
-            <span class="work-category-scope-item">オイル</span>
-            <span class="work-category-scope-item">X-PRIME</span>
-            <span class="work-category-scope-item">オイルエレメント</span>
+          <div id="workDetails-accessory" class="work-details"></div>
+          <div class="work-group-footer">
+            <button type="button" class="work-add-detail-button" data-add-detail="accessory">＋ 明細追加</button>
+            <div class="work-group-subtotal" aria-live="polite">
+              アクセサリー関連合計<span id="workSubtotal-accessory" class="work-group-subtotal-value">0円</span>
+            </div>
           </div>
-        </div>
-
-        <div id="wiperWorkGroup" class="work-category-group" data-work-group="wiper" hidden>
-          <div class="work-category-header">
-            <h3 class="work-category-title">ワイパー作業</h3>
-          </div>
-          <p class="work-group-note">商品マスタの作業区分「ワイパー」を取得するグループです。入力明細は次の工程で追加できます。</p>
-          <div class="work-category-scope-list" aria-label="対象となる作業区分">
-            <span class="work-category-scope-item">ワイパー</span>
-          </div>
-        </div>
-
-        <div id="batteryWorkGroup" class="work-category-group" data-work-group="battery" hidden>
-          <div class="work-category-header">
-            <h3 class="work-category-title">バッテリー作業</h3>
-          </div>
-          <p class="work-group-note">商品マスタの作業区分「バッテリー」を取得するグループです。入力明細は次の工程で追加できます。</p>
-          <div class="work-category-scope-list" aria-label="対象となる作業区分">
-            <span class="work-category-scope-item">バッテリー</span>
-          </div>
-        </div>
+        </section>
       </section>
 
   </div>
@@ -10955,105 +11048,43 @@ historySubmitButton.addEventListener("click", submitHistoryForm);
   
 
 // ========================================
-// 作業確認書：作業区分と画面グループの対応
+// 作業確認書：大区分・中区分・明細入力
 // ========================================
-// kintoneアプリ540のフィールドコード「作業区分」に登録されている値を、
-// 画面上の使いやすい4グループへまとめる。画面の「タイヤ」「オイル関連」は
-// kintoneへ送る作業区分そのものではなく、商品を絞り込むためのグループ名。
-const PRODUCT_MASTER_CONFIG = Object.freeze({
-  appId: 540,
-  fields: Object.freeze({
-    workCategory: "作業区分",
-    workName: "作業名",
-    unitPrice: "単価"
-  })
-});
-const WORK_CATEGORY_FIELD_CODE = PRODUCT_MASTER_CONFIG.fields.workCategory;
-const WORK_CATEGORY_GROUPS = Object.freeze({
-  tire: Object.freeze({
-    label: "タイヤ",
-    categories: Object.freeze([
-      "タイヤ脱着",
-      "タイヤ組替",
-      "タイヤ交換",
-      "タイヤ保管",
-      "その他タイヤ"
-    ])
-  }),
-  oil: Object.freeze({
+// kintone 商品マスタ（アプリ540）との対応
+// 大区分：作業グループ / 中区分：作業区分 / 作業名：作業名 / 単価：単価
+const workGroupDefinitions = {
+  tire: {
+    label: "タイヤ関連",
+    categories: ["タイヤ脱着", "タイヤ組替", "タイヤ交換", "タイヤ保管", "その他タイヤ"]
+  },
+  oil: {
     label: "オイル関連",
-    categories: Object.freeze([
-      "オイル",
-      "X-PRIME",
-      "オイルエレメント"
-    ])
-  }),
-  wiper: Object.freeze({
-    label: "ワイパー",
-    categories: Object.freeze(["ワイパー"])
-  }),
-  battery: Object.freeze({
-    label: "バッテリー",
-    categories: Object.freeze(["バッテリー"])
-  })
-});
+    categories: ["オイル", "X-PRIME", "オイルエレメント"]
+  },
+  accessory: {
+    label: "アクセサリー関連",
+    categories: ["ワイパー", "バッテリー"]
+  }
+};
 
-function getWorkCategoriesForGroup(groupKey) {
-  const definition = WORK_CATEGORY_GROUPS[groupKey];
-  return definition ? Array.from(definition.categories) : [];
-}
-
-// Power Automateへ渡す絞り込み条件を作るときに利用できる。
-// 例: { fieldCode: "作業区分", values: ["タイヤ脱着", ...] }
-function getWorkCategoryFilter(groupKey) {
-  return {
-    fieldCode: WORK_CATEGORY_FIELD_CODE,
-    values: getWorkCategoriesForGroup(groupKey)
-  };
-}
-
-// 現在チェックされている画面グループと、対応する正確な作業区分を返す。
-function getSelectedWorkCategoryFilters() {
-  return Array.from(document.querySelectorAll("[data-work-group-key]:checked"))
-    .map(function (checkbox) {
-      const groupKey = checkbox.dataset.workGroupKey;
-      return {
-        groupKey,
-        groupLabel: WORK_CATEGORY_GROUPS[groupKey].label,
-        ...getWorkCategoryFilter(groupKey)
-      };
-    });
-}
-
-// ========================================
-// 作業確認書：タイヤ作業入力
-// ========================================
-// 現在の固定選択肢にも正確な作業区分を保持する。
-// 商品マスタ連携後は、アプリ540から取得した作業名・単価・作業区分で置き換える。
-const tireWorkOptions = [
-  { label: "タイヤ脱着（Aサイズ）", price: 800, workCategory: "タイヤ脱着" },
-  { label: "タイヤ脱着（Bサイズ / 16インチ以下）", price: 1000, workCategory: "タイヤ脱着" },
-  { label: "タイヤ脱着（Bサイズ / 17インチ以上）", price: 1200, workCategory: "タイヤ脱着" },
-  { label: "タイヤ脱着（Cサイズ）", price: 1500, workCategory: "タイヤ脱着" },
-  { label: "タイヤ脱着（Dサイズ）", price: 2000, workCategory: "タイヤ脱着" },
-  { label: "タイヤ脱着（フリー）", price: null, workCategory: "タイヤ脱着" },
-  { label: "タイヤ交換", price: null, workCategory: "タイヤ交換" },
-  // 廃タイヤは商品マスタ上で複数の作業区分に存在するため、
-  // 固定版では区分を決め打ちせず、商品マスタ連携時にレコードの値を採用する。
-  { label: "廃タイヤ", price: 400, workCategory: "" },
-  { label: "その他（自由入力）", price: null, freeWork: true, workCategory: "その他タイヤ" }
+// Power Automate連携前の既存データ。
+// 連携時は、アプリ540から取得した同じ4項目の配列で置き換える。
+let productMasterRecords = [
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Aサイズ）", unitPrice: 800 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Bサイズ / 16インチ以下）", unitPrice: 1000 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Bサイズ / 17インチ以上）", unitPrice: 1200 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Cサイズ）", unitPrice: 1500 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Dサイズ）", unitPrice: 2000 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（フリー）", unitPrice: null },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ交換", workName: "タイヤ交換", unitPrice: null },
+  { workGroup: "タイヤ関連", workCategory: "その他タイヤ", workName: "廃タイヤ", unitPrice: 400 }
 ];
 
-const tireWorkCheck = document.getElementById("tireWorkCheck");
-const oilWorkCheck = document.getElementById("oilWorkCheck");
-const wiperWorkCheck = document.getElementById("wiperWorkCheck");
-const batteryWorkCheck = document.getElementById("batteryWorkCheck");
-const tireWorkGroup = document.getElementById("tireWorkGroup");
-const oilWorkGroup = document.getElementById("oilWorkGroup");
-const wiperWorkGroup = document.getElementById("wiperWorkGroup");
-const batteryWorkGroup = document.getElementById("batteryWorkGroup");
-const tireWorkLines = document.getElementById("tireWorkLines");
-const tireSubtotal = document.getElementById("tireSubtotal");
+const FREE_WORK_OPTION = {
+  workName: "その他（自由入力）",
+  unitPrice: null,
+  freeWork: true
+};
 
 function parseWorkAmount(value) {
   const normalized = String(value ?? "").replace(/,/g, "").replace(/[^0-9]/g, "");
@@ -11066,151 +11097,192 @@ function formatWorkAmount(value) {
   return Math.max(0, Math.trunc(number)).toLocaleString("ja-JP");
 }
 
-function closeAllTireMenus(exceptPicker) {
-  tireWorkLines.querySelectorAll(".tire-work-picker.open").forEach(function (picker) {
+function getWorkGroupElements(groupId) {
+  return {
+    panel: document.getElementById(`workGroup-${groupId}`),
+    details: document.getElementById(`workDetails-${groupId}`),
+    subtotal: document.getElementById(`workSubtotal-${groupId}`)
+  };
+}
+
+function getWorkNameOptions(groupId, category) {
+  const definition = workGroupDefinitions[groupId];
+  const records = productMasterRecords
+    .filter(function (record) {
+      return record.workGroup === definition.label && record.workCategory === category;
+    })
+    .map(function (record) {
+      return {
+        workName: record.workName,
+        unitPrice: record.unitPrice,
+        freeWork: false
+      };
+    });
+
+  records.push(FREE_WORK_OPTION);
+  return records;
+}
+
+function closeAllWorkNameMenus(exceptPicker) {
+  document.querySelectorAll(".work-name-picker.open").forEach(function (picker) {
     if (picker !== exceptPicker) {
       picker.classList.remove("open");
-      const button = picker.querySelector(".tire-work-button");
+      const button = picker.querySelector(".work-name-button");
       if (button) button.setAttribute("aria-expanded", "false");
     }
   });
 }
 
-function updateTireSubtotal() {
-  const subtotal = Array.from(tireWorkLines.querySelectorAll(".tire-total-input"))
-    .reduce(function (sum, input) {
-      return sum + parseWorkAmount(input.value);
-    }, 0);
-  tireSubtotal.textContent = `${formatWorkAmount(subtotal)}円`;
-}
-
-function calculateTireLine(line) {
-  const price = parseWorkAmount(line.querySelector(".tire-price-input").value);
-  const quantity = Number(line.querySelector(".tire-quantity-input").value || 0);
-  const totalInput = line.querySelector(".tire-total-input");
+function calculateWorkLine(line) {
+  const price = parseWorkAmount(line.querySelector(".work-price-input").value);
+  const quantity = Number(line.querySelector(".work-quantity-input").value || 0);
+  const totalInput = line.querySelector(".work-total-input");
   totalInput.value = price > 0 && quantity > 0
     ? formatWorkAmount(price * quantity)
     : "";
-  updateTireSubtotal();
+  updateWorkTotals(line.closest(".work-detail-card"));
 }
 
-function resetSingleTireLine(line) {
-  const picker = line.querySelector(".tire-work-picker");
-  const freeWork = line.querySelector(".tire-free-work");
-  const buttonText = line.querySelector(".tire-work-button-text");
-  const priceInput = line.querySelector(".tire-price-input");
+function updateWorkTotals(detail) {
+  if (!detail) return;
+
+  const detailTotal = Array.from(detail.querySelectorAll(".work-total-input"))
+    .reduce(function (sum, input) {
+      return sum + parseWorkAmount(input.value);
+    }, 0);
+
+  detail.querySelector(".work-detail-subtotal-value").textContent = `${formatWorkAmount(detailTotal)}円`;
+  updateWorkGroupTotal(detail.dataset.groupId);
+}
+
+function updateWorkGroupTotal(groupId) {
+  const elements = getWorkGroupElements(groupId);
+  const groupTotal = Array.from(elements.details.querySelectorAll(".work-total-input"))
+    .reduce(function (sum, input) {
+      return sum + parseWorkAmount(input.value);
+    }, 0);
+
+  elements.subtotal.textContent = `${formatWorkAmount(groupTotal)}円`;
+}
+
+function resetSingleWorkLine(line) {
+  const picker = line.querySelector(".work-name-picker");
+  const freeName = line.querySelector(".work-free-name");
+  const buttonText = line.querySelector(".work-name-button-text");
+  const priceInput = line.querySelector(".work-price-input");
 
   picker.hidden = false;
   picker.classList.remove("open");
-  picker.querySelector(".tire-work-button").setAttribute("aria-expanded", "false");
-  freeWork.hidden = true;
-  freeWork.querySelector(".tire-free-work-input").value = "";
-  buttonText.textContent = "作業を選択";
+  picker.querySelector(".work-name-button").setAttribute("aria-expanded", "false");
+  freeName.hidden = true;
+  freeName.querySelector(".work-free-name-input").value = "";
+  buttonText.textContent = "作業名を選択";
   priceInput.value = "";
   priceInput.readOnly = true;
-  line.querySelector(".tire-quantity-input").value = "";
-  line.querySelector(".tire-total-input").value = "";
+  line.querySelector(".work-quantity-input").value = "";
+  line.querySelector(".work-total-input").value = "";
   line.dataset.workName = "";
-  line.dataset.workCategory = "";
   line.dataset.freeWork = "false";
-  updateTireSubtotal();
+  calculateWorkLine(line);
 }
 
-function createTireWorkLine(canDelete) {
+function createWorkLine(detail, canDelete) {
+  const groupId = detail.dataset.groupId;
+  const category = detail.dataset.workCategory;
+  const options = getWorkNameOptions(groupId, category);
   const line = document.createElement("div");
-  line.className = "tire-line";
+  line.className = "work-line";
   line.dataset.workName = "";
-  line.dataset.workCategory = "";
   line.dataset.freeWork = "false";
 
-  const optionsHtml = tireWorkOptions.map(function (option, index) {
-    return `<button type="button" class="tire-work-option" role="option" data-option-index="${index}">${option.label}</button>`;
+  const optionsHtml = options.map(function (option, index) {
+    return `<button type="button" class="work-name-option" role="option" data-option-index="${index}">${option.workName}</button>`;
   }).join("");
 
   line.innerHTML = `
-    <div class="tire-field">
-      <span class="tire-field-label">作業名</span>
-      <div class="tire-work-picker">
-        <button type="button" class="tire-work-button" aria-haspopup="listbox" aria-expanded="false">
-          <span class="tire-work-button-text">作業を選択</span>
-          <span class="tire-work-arrow">▼</span>
+    <div class="work-field">
+      <span class="work-field-label">作業名</span>
+      <div class="work-name-picker">
+        <button type="button" class="work-name-button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="work-name-button-text">作業名を選択</span>
+          <span class="work-name-arrow">▼</span>
         </button>
-        <div class="tire-work-menu" role="listbox">${optionsHtml}</div>
+        <div class="work-name-menu" role="listbox">${optionsHtml}</div>
       </div>
-      <div class="tire-free-work" hidden>
-        <input type="text" class="tire-free-work-input" placeholder="作業名を入力" autocomplete="off">
-        <button type="button" class="tire-free-cancel" aria-label="通常の選択に戻る">×</button>
+      <div class="work-free-name" hidden>
+        <input type="text" class="work-free-name-input" placeholder="作業名を入力" autocomplete="off">
+        <button type="button" class="work-free-cancel" aria-label="通常の選択に戻る">×</button>
       </div>
     </div>
-    <label class="tire-field">
-      <span class="tire-field-label">単価</span>
-      <input type="text" class="tire-input tire-price-input" inputmode="numeric" placeholder="0" readonly>
+    <label class="work-field">
+      <span class="work-field-label">単価</span>
+      <input type="text" class="work-input work-price-input" inputmode="numeric" placeholder="0" readonly>
     </label>
-    <label class="tire-field">
-      <span class="tire-field-label">数量</span>
-      <input type="number" class="tire-input tire-quantity-input" min="0" step="1" inputmode="numeric" placeholder="0">
+    <label class="work-field">
+      <span class="work-field-label">数量</span>
+      <input type="number" class="work-input work-quantity-input" min="0" step="1" inputmode="numeric" placeholder="0">
     </label>
-    <label class="tire-field">
-      <span class="tire-field-label">合計額</span>
-      <input type="text" class="tire-input tire-total-input" value="" placeholder="0" readonly>
+    <label class="work-field">
+      <span class="work-field-label">合計額</span>
+      <input type="text" class="work-input work-total-input" value="" placeholder="0" readonly>
     </label>
     ${canDelete
-      ? '<button type="button" class="tire-delete-button" aria-label="この行を削除">－</button>'
-      : '<span class="tire-delete-placeholder" aria-hidden="true"></span>'}
+      ? '<button type="button" class="work-delete-line-button" aria-label="この行を削除">－</button>'
+      : '<span class="work-delete-line-placeholder" aria-hidden="true"></span>'}
   `;
 
-  const picker = line.querySelector(".tire-work-picker");
-  const pickerButton = line.querySelector(".tire-work-button");
-  const pickerText = line.querySelector(".tire-work-button-text");
-  const priceInput = line.querySelector(".tire-price-input");
-  const quantityInput = line.querySelector(".tire-quantity-input");
-  const freeWork = line.querySelector(".tire-free-work");
-  const freeWorkInput = line.querySelector(".tire-free-work-input");
+  const picker = line.querySelector(".work-name-picker");
+  const pickerButton = line.querySelector(".work-name-button");
+  const pickerText = line.querySelector(".work-name-button-text");
+  const priceInput = line.querySelector(".work-price-input");
+  const quantityInput = line.querySelector(".work-quantity-input");
+  const freeName = line.querySelector(".work-free-name");
+  const freeNameInput = line.querySelector(".work-free-name-input");
 
   pickerButton.addEventListener("click", function (event) {
     event.stopPropagation();
     const willOpen = !picker.classList.contains("open");
-    closeAllTireMenus(picker);
+    closeAllWorkNameMenus(picker);
     picker.classList.toggle("open", willOpen);
     pickerButton.setAttribute("aria-expanded", String(willOpen));
   });
 
-  line.querySelectorAll(".tire-work-option").forEach(function (optionButton) {
+  line.querySelectorAll(".work-name-option").forEach(function (optionButton) {
     optionButton.addEventListener("click", function () {
-      const option = tireWorkOptions[Number(this.dataset.optionIndex)];
+      const option = options[Number(this.dataset.optionIndex)];
       picker.classList.remove("open");
       pickerButton.setAttribute("aria-expanded", "false");
-      line.dataset.workName = option.label;
-      line.dataset.workCategory = option.workCategory || "";
+      line.dataset.workName = option.workName;
       line.dataset.freeWork = String(Boolean(option.freeWork));
 
       if (option.freeWork) {
         picker.hidden = true;
-        freeWork.hidden = false;
-        freeWorkInput.value = "";
+        freeName.hidden = false;
+        freeNameInput.value = "";
         priceInput.value = "";
         priceInput.readOnly = false;
-        window.setTimeout(function () { freeWorkInput.focus(); }, 0);
+        window.setTimeout(function () { freeNameInput.focus(); }, 0);
       } else {
-        pickerText.textContent = option.label;
+        pickerText.textContent = option.workName;
         picker.hidden = false;
-        freeWork.hidden = true;
-        priceInput.readOnly = option.price !== null;
-        priceInput.value = option.price === null ? "" : formatWorkAmount(option.price);
-        if (option.price === null) {
+        freeName.hidden = true;
+        priceInput.readOnly = option.unitPrice !== null;
+        priceInput.value = option.unitPrice === null ? "" : formatWorkAmount(option.unitPrice);
+        if (option.unitPrice === null) {
           window.setTimeout(function () { priceInput.focus(); }, 0);
         }
       }
-      calculateTireLine(line);
+
+      calculateWorkLine(line);
     });
   });
 
-  freeWorkInput.addEventListener("input", function () {
+  freeNameInput.addEventListener("input", function () {
     line.dataset.workName = this.value.trim();
   });
 
-  line.querySelector(".tire-free-cancel").addEventListener("click", function () {
-    resetSingleTireLine(line);
+  line.querySelector(".work-free-cancel").addEventListener("click", function () {
+    resetSingleWorkLine(line);
     pickerButton.focus();
   });
 
@@ -11218,106 +11290,183 @@ function createTireWorkLine(canDelete) {
     if (this.readOnly) return;
     const digits = this.value.replace(/[^0-9]/g, "");
     this.value = digits ? formatWorkAmount(digits) : "";
-    calculateTireLine(line);
+    calculateWorkLine(line);
   });
 
   priceInput.addEventListener("blur", function () {
     if (!this.readOnly && this.value) {
       this.value = formatWorkAmount(parseWorkAmount(this.value));
-      calculateTireLine(line);
+      calculateWorkLine(line);
     }
   });
 
   quantityInput.addEventListener("input", function () {
     if (Number(this.value) < 0) this.value = "0";
-    calculateTireLine(line);
+    calculateWorkLine(line);
   });
 
-  const deleteButton = line.querySelector(".tire-delete-button");
+  const deleteButton = line.querySelector(".work-delete-line-button");
   if (deleteButton) {
     deleteButton.addEventListener("click", function () {
       line.remove();
-      updateTireSubtotal();
+      updateWorkTotals(detail);
     });
   }
 
   return line;
 }
 
-function getTireWorkItems() {
-  return Array.from(tireWorkLines.querySelectorAll(".tire-line"))
-    .map(function (line) {
-      return {
-        workCategory: line.dataset.workCategory || "",
-        workName: line.dataset.workName || "",
-        unitPrice: parseWorkAmount(line.querySelector(".tire-price-input").value),
-        quantity: Number(line.querySelector(".tire-quantity-input").value || 0),
-        totalAmount: parseWorkAmount(line.querySelector(".tire-total-input").value),
-        freeWork: line.dataset.freeWork === "true"
-      };
-    })
-    .filter(function (item) {
-      return item.workName || item.unitPrice || item.quantity || item.totalAmount;
+function addWorkLine(detail) {
+  if (!detail.dataset.workCategory) return;
+  const lines = detail.querySelector(".work-lines-body");
+  lines.appendChild(createWorkLine(detail, lines.children.length > 0));
+  updateWorkTotals(detail);
+}
+
+function selectWorkCategory(detail, category, selectedButton) {
+  detail.dataset.workCategory = category;
+  detail.querySelectorAll(".work-category-button").forEach(function (button) {
+    const selected = button === selectedButton;
+    button.classList.toggle("is-selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+
+  const status = detail.querySelector(".work-category-status");
+  status.textContent = `選択中の作業区分：${category}`;
+  status.classList.add("has-selection");
+
+  const lines = detail.querySelector(".work-lines-body");
+  lines.innerHTML = "";
+  detail.querySelector(".work-add-line-button").disabled = false;
+  addWorkLine(detail);
+}
+
+function updateDetailNumbers(groupId) {
+  const elements = getWorkGroupElements(groupId);
+  const details = Array.from(elements.details.querySelectorAll(".work-detail-card"));
+
+  details.forEach(function (detail, index) {
+    detail.querySelector(".work-detail-title").textContent = `明細 ${index + 1}`;
+    detail.querySelector(".work-delete-detail-button").hidden = details.length === 1;
+  });
+}
+
+function createWorkDetail(groupId) {
+  const definition = workGroupDefinitions[groupId];
+  const detail = document.createElement("article");
+  detail.className = "work-detail-card";
+  detail.dataset.groupId = groupId;
+  detail.dataset.workCategory = "";
+
+  const categoryButtons = definition.categories.map(function (category) {
+    return `<button type="button" class="work-category-button" data-category="${category}" aria-pressed="false">${category}</button>`;
+  }).join("");
+
+  detail.innerHTML = `
+    <div class="work-detail-header">
+      <h4 class="work-detail-title">明細</h4>
+      <button type="button" class="work-delete-detail-button">－ 明細削除</button>
+    </div>
+    <p class="work-category-guide">作業区分を選択してください。同じ作業区分を別の明細でも選択できます。</p>
+    <div class="work-category-buttons" aria-label="${definition.label}の作業区分">
+      ${categoryButtons}
+    </div>
+    <p class="work-category-status">作業区分が未選択です。</p>
+    <div class="work-lines-scroll">
+      <div class="work-lines">
+        <div class="work-line-head" aria-hidden="true">
+          <span>作業名</span>
+          <span>単価</span>
+          <span>数量</span>
+          <span>合計額</span>
+          <span></span>
+        </div>
+        <div class="work-lines-body"></div>
+      </div>
+    </div>
+    <div class="work-detail-footer">
+      <button type="button" class="work-add-line-button" disabled>＋ 行追加</button>
+      <div class="work-detail-subtotal" aria-live="polite">
+        明細合計<span class="work-detail-subtotal-value">0円</span>
+      </div>
+    </div>
+  `;
+
+  detail.querySelectorAll(".work-category-button").forEach(function (button) {
+    button.addEventListener("click", function () {
+      selectWorkCategory(detail, this.dataset.category, this);
     });
+  });
+
+  detail.querySelector(".work-add-line-button").addEventListener("click", function () {
+    addWorkLine(detail);
+  });
+
+  detail.querySelector(".work-delete-detail-button").addEventListener("click", function () {
+    const elements = getWorkGroupElements(groupId);
+    detail.remove();
+    if (elements.details.children.length === 0) {
+      addWorkDetail(groupId);
+    }
+    updateDetailNumbers(groupId);
+    updateWorkGroupTotal(groupId);
+  });
+
+  return detail;
 }
 
-function addTireWorkLine() {
-  tireWorkLines.appendChild(createTireWorkLine(tireWorkLines.children.length > 0));
+function addWorkDetail(groupId) {
+  const elements = getWorkGroupElements(groupId);
+  elements.details.appendChild(createWorkDetail(groupId));
+  updateDetailNumbers(groupId);
+  updateWorkGroupTotal(groupId);
 }
 
-function resetTireWorkGroup() {
-  closeAllTireMenus();
-  tireWorkLines.innerHTML = "";
-  addTireWorkLine();
-  updateTireSubtotal();
+function resetWorkGroup(groupId) {
+  closeAllWorkNameMenus();
+  const elements = getWorkGroupElements(groupId);
+  elements.details.innerHTML = "";
+  addWorkDetail(groupId);
+  updateWorkGroupTotal(groupId);
 }
 
-function setWorkGroupVisibility(checkbox, groupElement) {
-  groupElement.hidden = !checkbox.checked;
-}
-
-tireWorkCheck.addEventListener("change", function () {
-  setWorkGroupVisibility(this, tireWorkGroup);
-  if (this.checked && tireWorkLines.children.length === 0) {
-    addTireWorkLine();
-  }
-  if (!this.checked) {
-    resetTireWorkGroup();
-  }
-});
-
-[
-  [oilWorkCheck, oilWorkGroup],
-  [wiperWorkCheck, wiperWorkGroup],
-  [batteryWorkCheck, batteryWorkGroup]
-].forEach(function (binding) {
-  const checkbox = binding[0];
-  const groupElement = binding[1];
+document.querySelectorAll(".work-group-check").forEach(function (checkbox) {
   checkbox.addEventListener("change", function () {
-    setWorkGroupVisibility(checkbox, groupElement);
+    const groupId = this.dataset.groupId;
+    const elements = getWorkGroupElements(groupId);
+    elements.panel.hidden = !this.checked;
+
+    if (this.checked && elements.details.children.length === 0) {
+      addWorkDetail(groupId);
+    }
+
+    if (!this.checked) {
+      resetWorkGroup(groupId);
+    }
   });
 });
 
-// 将来の商品マスタ取得・作業確認書保存処理から利用できるように公開する。
-window.workCategoryConfig = Object.freeze({
-  productMaster: PRODUCT_MASTER_CONFIG,
-  fieldCode: WORK_CATEGORY_FIELD_CODE,
-  groups: WORK_CATEGORY_GROUPS,
-  getFilter: getWorkCategoryFilter,
-  getSelectedFilters: getSelectedWorkCategoryFilters,
-  getTireItems: getTireWorkItems
+document.querySelectorAll("[data-reset-group]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    resetWorkGroup(this.dataset.resetGroup);
+  });
 });
 
-document.getElementById("tireAddLineButton").addEventListener("click", addTireWorkLine);
-document.getElementById("tireResetButton").addEventListener("click", resetTireWorkGroup);
+document.querySelectorAll("[data-add-detail]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    addWorkDetail(this.dataset.addDetail);
+  });
+});
 
 document.addEventListener("click", function (event) {
-  if (!event.target.closest(".tire-work-picker")) {
-    closeAllTireMenus();
+  if (!event.target.closest(".work-name-picker")) {
+    closeAllWorkNameMenus();
   }
 });
 
-resetTireWorkGroup();
+Object.keys(workGroupDefinitions).forEach(function (groupId) {
+  resetWorkGroup(groupId);
+});
 
   </script>
   
