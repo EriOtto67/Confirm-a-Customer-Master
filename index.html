@@ -1762,7 +1762,8 @@
 
   .work-group-panel[hidden],
   .work-free-name[hidden],
-  .work-name-picker[hidden] {
+  .work-name-picker[hidden],
+  .tire-detail-panel[hidden] {
     display: none !important;
   }
 
@@ -1934,6 +1935,59 @@
   .work-line {
     position: relative;
     margin-bottom: 11px;
+  }
+
+  .tire-detail-panel {
+    grid-column: 1 / -1;
+    margin: 0 0 5px;
+    padding: 14px;
+    background: #f3faf6;
+    border: 1px solid #bfe2ca;
+    border-left: 4px solid #00b84f;
+    border-radius: 8px;
+  }
+
+  .tire-detail-title {
+    margin: 0 0 11px;
+    color: #00883b;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .tire-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .tire-detail-field {
+    min-width: 0;
+  }
+
+  .tire-detail-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #555555;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .tire-detail-input {
+    width: 100%;
+    height: 40px;
+    padding: 8px 10px;
+    color: #333333;
+    background: #ffffff;
+    border: 1px solid #cbd8cf;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .tire-detail-input:focus {
+    border-color: #00b84f;
+    box-shadow: 0 0 0 3px rgba(0, 184, 79, 0.10);
   }
 
   .work-field {
@@ -2179,6 +2233,10 @@
 
     .work-line {
       align-items: end;
+    }
+
+    .tire-detail-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .work-detail-footer,
@@ -11050,11 +11108,6 @@ historySubmitButton.addEventListener("click", submitHistoryForm);
 // ========================================
 // 作業確認書：大区分・中区分・明細入力
 // ========================================
-
-// 商品マスタ取得用Power Automate
-const PRODUCT_MASTER_API_URL =
-  "https://default1a2cf14ad33440fe9e6c8e9728b84d.0d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/b7b4b0a4036a49238376ba6431160992/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=KtHlRh6tI4yaxjnTz9E4yNN_vRAJNe-NG_Vp0WaeX_w";
-
 // kintone 商品マスタ（アプリ540）との対応
 // 大区分：作業グループ / 中区分：作業区分 / 作業名：作業名 / 単価：単価
 const workGroupDefinitions = {
@@ -11072,83 +11125,21 @@ const workGroupDefinitions = {
   }
 };
 
-// ========================================
-// 商品マスタ取得・キャッシュ
-// ========================================
+// Power Automate連携前の既存データ。
+// 連携時は、アプリ540から取得した同じ4項目の配列で置き換える。
+let productMasterRecords = [
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Aサイズ）", unitPrice: 800 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Bサイズ / 16インチ以下）", unitPrice: 1000 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Bサイズ / 17インチ以上）", unitPrice: 1200 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Cサイズ）", unitPrice: 1500 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Dサイズ）", unitPrice: 2000 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（フリー）", unitPrice: null },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ交換", workName: "タイヤ販売", unitPrice: null },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ交換", workName: "タイヤ交換", unitPrice: null },
+  { workGroup: "タイヤ関連", workCategory: "その他タイヤ", workName: "廃タイヤ", unitPrice: 400 }
+];
 
-const productMasterCache = new Map();
-
-async function fetchProductMaster(groupId, category) {
-
-  const definition = workGroupDefinitions[groupId];
-
-  if (!definition) {
-    throw new Error("作業グループが不正です。");
-  }
-
-  const workGroup = definition.label;
-  const cacheKey = JSON.stringify([workGroup, category]);
-
-  if (productMasterCache.has(cacheKey)) {
-    return productMasterCache.get(cacheKey);
-  }
-
-  if (!getAuthToken()) {
-    throw new Error("AUTH_REQUIRED");
-  }
-
-  const response = await fetch(PRODUCT_MASTER_API_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      authToken: getAuthToken(),
-      workGroup: workGroup,
-      workCategory: category
-    })
-  });
-
-  if (response.status === 401) {
-    throw new Error("AUTH_REQUIRED");
-  }
-
-  if (!response.ok) {
-    throw new Error(
-      "商品マスタ取得エラー：" + response.status
-    );
-  }
-
-  const data = await response.json();
-
-  if (data.success !== true || !Array.isArray(data.products)) {
-    throw new Error("商品マスタの応答形式が不正です。");
-  }
-
-  const records = data.products.map(function (product) {
-
-    const priceText = String(product.price ?? "").trim();
-    const price = priceText === "" ? null : Number(priceText);
-
-    if (
-      price !== null &&
-      (!Number.isFinite(price) || price < 0)
-    ) {
-      throw new Error("商品マスタの単価が不正です。");
-    }
-
-    return {
-      workName: String(product.workName ?? ""),
-      unitPrice: price,
-      freeWork: false
-    };
-
-  });
-
-  productMasterCache.set(cacheKey, records);
-
-  return records;
-}
+const TIRE_SALE_WORK_NAME = "タイヤ販売";
 
 const FREE_WORK_OPTION = {
   workName: "その他（自由入力）",
@@ -11176,21 +11167,21 @@ function getWorkGroupElements(groupId) {
 }
 
 function getWorkNameOptions(groupId, category) {
-
   const definition = workGroupDefinitions[groupId];
+  const records = productMasterRecords
+    .filter(function (record) {
+      return record.workGroup === definition.label && record.workCategory === category;
+    })
+    .map(function (record) {
+      return {
+        workName: record.workName,
+        unitPrice: record.unitPrice,
+        freeWork: false
+      };
+    });
 
-  const cacheKey = JSON.stringify([
-    definition.label,
-    category
-  ]);
-
-  const records = productMasterCache.get(cacheKey) || [];
-
-  return [
-    ...records,
-    FREE_WORK_OPTION
-  ];
-
+  records.push(FREE_WORK_OPTION);
+  return records;
 }
 
 function closeAllWorkNameMenus(exceptPicker) {
@@ -11235,6 +11226,20 @@ function updateWorkGroupTotal(groupId) {
   elements.subtotal.textContent = `${formatWorkAmount(groupTotal)}円`;
 }
 
+function setTireDetailVisibility(line, visible) {
+  const panel = line.querySelector(".tire-detail-panel");
+  if (!panel) return;
+
+  panel.hidden = !visible;
+  line.dataset.tireSale = String(Boolean(visible));
+
+  if (!visible) {
+    panel.querySelectorAll(".tire-detail-input").forEach(function (input) {
+      input.value = "";
+    });
+  }
+}
+
 function resetSingleWorkLine(line) {
   const picker = line.querySelector(".work-name-picker");
   const freeName = line.querySelector(".work-free-name");
@@ -11253,6 +11258,7 @@ function resetSingleWorkLine(line) {
   line.querySelector(".work-total-input").value = "";
   line.dataset.workName = "";
   line.dataset.freeWork = "false";
+  setTireDetailVisibility(line, false);
   calculateWorkLine(line);
 }
 
@@ -11264,6 +11270,7 @@ function createWorkLine(detail, canDelete) {
   line.className = "work-line";
   line.dataset.workName = "";
   line.dataset.freeWork = "false";
+  line.dataset.tireSale = "false";
 
   const optionsHtml = options.map(function (option, index) {
     return `<button type="button" class="work-name-option" role="option" data-option-index="${index}">${option.workName}</button>`;
@@ -11299,6 +11306,27 @@ function createWorkLine(detail, canDelete) {
     ${canDelete
       ? '<button type="button" class="work-delete-line-button" aria-label="この行を削除">－</button>'
       : '<span class="work-delete-line-placeholder" aria-hidden="true"></span>'}
+    <section class="tire-detail-panel" aria-label="タイヤ詳細" hidden>
+      <h5 class="tire-detail-title">タイヤ詳細</h5>
+      <div class="tire-detail-grid">
+        <label class="tire-detail-field">
+          <span class="tire-detail-label">タイヤ名</span>
+          <input type="text" class="tire-detail-input tire-name-input" placeholder="タイヤ名を入力" autocomplete="off">
+        </label>
+        <label class="tire-detail-field">
+          <span class="tire-detail-label">タイヤ幅</span>
+          <input type="number" class="tire-detail-input tire-width-input" min="0" step="1" inputmode="numeric" placeholder="205">
+        </label>
+        <label class="tire-detail-field">
+          <span class="tire-detail-label">扁平率</span>
+          <input type="number" class="tire-detail-input tire-aspect-ratio-input" min="0" step="1" inputmode="numeric" placeholder="55">
+        </label>
+        <label class="tire-detail-field">
+          <span class="tire-detail-label">リム径</span>
+          <input type="number" class="tire-detail-input tire-rim-diameter-input" min="0" step="1" inputmode="numeric" placeholder="16">
+        </label>
+      </div>
+    </section>
   `;
 
   const picker = line.querySelector(".work-name-picker");
@@ -11324,6 +11352,8 @@ function createWorkLine(detail, canDelete) {
       pickerButton.setAttribute("aria-expanded", "false");
       line.dataset.workName = option.workName;
       line.dataset.freeWork = String(Boolean(option.freeWork));
+      const isTireSale = !option.freeWork && option.workName === TIRE_SALE_WORK_NAME;
+      setTireDetailVisibility(line, isTireSale);
 
       if (option.freeWork) {
         picker.hidden = true;
@@ -11336,9 +11366,15 @@ function createWorkLine(detail, canDelete) {
         pickerText.textContent = option.workName;
         picker.hidden = false;
         freeName.hidden = true;
-        priceInput.readOnly = option.unitPrice !== null;
-        priceInput.value = option.unitPrice === null ? "" : formatWorkAmount(option.unitPrice);
-        if (option.unitPrice === null) {
+        priceInput.readOnly = isTireSale ? false : option.unitPrice !== null;
+        priceInput.value = isTireSale || option.unitPrice === null
+          ? ""
+          : formatWorkAmount(option.unitPrice);
+        if (isTireSale) {
+          window.setTimeout(function () {
+            line.querySelector(".tire-name-input").focus();
+          }, 0);
+        } else if (option.unitPrice === null) {
           window.setTimeout(function () { priceInput.focus(); }, 0);
         }
       }
@@ -11393,93 +11429,22 @@ function addWorkLine(detail) {
   updateWorkTotals(detail);
 }
 
-async function selectWorkCategory(detail, category, selectedButton) {
+function selectWorkCategory(detail, category, selectedButton) {
+  detail.dataset.workCategory = category;
+  detail.querySelectorAll(".work-category-button").forEach(function (button) {
+    const selected = button === selectedButton;
+    button.classList.toggle("is-selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
 
-  const groupId = detail.dataset.groupId;
   const status = detail.querySelector(".work-category-status");
+  status.textContent = `選択中の作業区分：${category}`;
+  status.classList.add("has-selection");
+
   const lines = detail.querySelector(".work-lines-body");
-  const addButton = detail.querySelector(".work-add-line-button");
-
-  // 連続操作時に古い取得結果を反映しない
-  const requestId = String(
-    Number(detail.dataset.productRequestId || 0) + 1
-  );
-
-  detail.dataset.productRequestId = requestId;
-
-  addButton.disabled = true;
-
-  status.textContent = "商品マスタを取得しています...";
-  status.classList.remove("has-selection");
-
-  try {
-
-    await fetchProductMaster(groupId, category);
-
-    if (
-      !detail.isConnected ||
-      detail.dataset.productRequestId !== requestId
-    ) {
-      return;
-    }
-
-    detail.dataset.workCategory = category;
-
-    detail.querySelectorAll(".work-category-button").forEach(
-      function (button) {
-
-        const selected = button === selectedButton;
-
-        button.classList.toggle("is-selected", selected);
-
-        button.setAttribute(
-          "aria-pressed",
-          String(selected)
-        );
-
-      }
-    );
-
-    status.textContent =
-      `選択中の作業区分：${category}`;
-
-    status.classList.add("has-selection");
-
-    lines.innerHTML = "";
-
-    addButton.disabled = false;
-
-    addWorkLine(detail);
-
-  } catch (error) {
-
-    if (
-      !detail.isConnected ||
-      detail.dataset.productRequestId !== requestId
-    ) {
-      return;
-    }
-
-    if (error.message === "AUTH_REQUIRED") {
-
-      requestHistoryReauthentication(function () {
-        return selectWorkCategory(
-          detail,
-          category,
-          selectedButton
-        );
-      });
-
-      return;
-    }
-
-    console.error("商品マスタ取得エラー:", error);
-
-    status.textContent =
-      "商品マスタを取得できませんでした。再度選択してください。";
-
-  }
-
+  lines.innerHTML = "";
+  detail.querySelector(".work-add-line-button").disabled = false;
+  addWorkLine(detail);
 }
 
 function updateDetailNumbers(groupId) {
