@@ -11480,8 +11480,13 @@ async function fetchProductMaster(groupId, category) {
 
     const priceText = String(product.price ?? "").trim();
 
-    const unitPrice =
-      priceText === "" ? null : Number(priceText);
+const unitPrice =
+  priceText === "" ? null : Number(priceText);
+
+const quantityText = String(product.quantity ?? "").trim();
+
+const defaultQuantity =
+  quantityText === "" ? null : Number(quantityText);
 
     if (
       !workName ||
@@ -11494,10 +11499,11 @@ async function fetchProductMaster(groupId, category) {
     }
 
     return {
-      workName: workName,
-      unitPrice: unitPrice,
-      freeWork: false
-    };
+  workName: workName,
+  unitPrice: unitPrice,
+  defaultQuantity: defaultQuantity,
+  freeWork: false
+};
 
   });
 
