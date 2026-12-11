@@ -2314,6 +2314,8 @@
     white-space: nowrap;
   }
 
+    
+
   @media (max-width: 600px) {
     .work-confirmation-options {
       display: grid;
@@ -2375,10 +2377,44 @@
       display: block;
     }
 
-    .work-receipt-guide {
+        .work-receipt-guide {
       margin-top: 6px;
       text-align: left;
     }
+  }
+
+  /* ====================================== */
+  /* 作業明細一覧カード専用：青色デザイン */
+  /* ====================================== */
+
+  /* カード上部の線 */
+  .work-receipt-card {
+    border-top-color: #1976d2;
+  }
+
+  /* 作業明細一覧のタイトル */
+  .work-receipt-title {
+    color: #1976d2;
+  }
+
+  /* レシート本体 */
+  .work-receipt-paper {
+    background: #f8fbff;
+    border-color: #bbdefb;
+  }
+
+  /* 表の見出し */
+  .work-receipt-table thead th {
+    color: #1565c0;
+    background: #e3f2fd;
+  }
+
+  /* 全作業合計 */
+  .work-receipt-table tfoot th,
+  .work-receipt-table tfoot td {
+    color: #1565c0;
+    background: #e3f2fd;
+    border-top-color: #1976d2;
   }
 
   </style>
