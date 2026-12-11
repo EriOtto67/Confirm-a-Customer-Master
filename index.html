@@ -11440,8 +11440,7 @@ function renderWorkReceipt() {
         workName || price > 0 || quantity > 0 || line.dataset.tireSale === "true"
       );
 
-      return {
-        sequence: Number(line.dataset.receiptSequence || 0),
+            return {
         workName: workName || "作業名未入力",
         price: price,
         quantity: quantity,
@@ -11449,8 +11448,7 @@ function renderWorkReceipt() {
         hasEntry: hasEntry
       };
     })
-    .filter(function (item) { return item.hasEntry; })
-    .sort(function (a, b) { return a.sequence - b.sequence; });
+    .filter(function (item) { return item.hasEntry; });
 
   receiptBody.textContent = "";
 
