@@ -4922,7 +4922,7 @@
                 <td colspan="4">作業を入力すると、ここに明細が表示されます。</td>
               </tr>
             </tbody>
-            <tfoot>
+                        <tfoot>
               <tr>
                 <th scope="row" colspan="3">全作業合計</th>
                 <td id="workReceiptGrandTotal">0円</td>
@@ -4930,6 +4930,28 @@
             </tfoot>
           </table>
         </div>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- お客さまへの説明カード -->
+      <!-- ====================================== -->
+
+      <section
+        id="customerExplanationCard"
+        class="customer-explanation-card"
+      >
+
+        <h2 class="customer-explanation-title">
+          お客さまへの説明
+        </h2>
+
+        <textarea
+          id="customerExplanationText"
+          class="customer-explanation-textarea"
+          placeholder="お客さまへの説明内容を入力してください"
+          rows="6"
+        ></textarea>
+
       </section>
 
   </div>
