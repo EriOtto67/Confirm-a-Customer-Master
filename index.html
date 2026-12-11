@@ -12116,6 +12116,154 @@ Object.keys(workGroupDefinitions).forEach(function (groupId) {
   resetWorkGroup(groupId);
 });
 
+    // ========================================
+// 作業確認書・作業明細・お客さまへの説明
+// 表示・非表示トグル
+// ========================================
+
+function setupAdditionalCardToggle(cardId, titleText, color) {
+
+  const card = document.getElementById(cardId);
+
+  if (!card) return;
+
+  // 二重生成を防止
+  if (card.dataset.toggleInitialized === "true") return;
+
+  card.dataset.toggleInitialized = "true";
+
+  // 既存のタイトルを非表示
+  const existingTitle = card.querySelector("h2");
+
+  if (existingTitle) {
+    existingTitle.style.display = "none";
+  }
+
+  // カード内の内容をまとめる
+  const content = document.createElement("div");
+
+  content.className = "additional-card-content";
+
+  while (card.firstChild) {
+    content.appendChild(card.firstChild);
+  }
+
+  // トグルボタン
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.setAttribute("aria-expanded", "true");
+
+  button.style.cssText = `
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    min-height: 64px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    color: ${color};
+    font-family: inherit;
+    font-size: 23px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  `;
+
+  const title = document.createElement("span");
+  title.textContent = titleText;
+
+  const toggleText = document.createElement("span");
+  toggleText.textContent = "▲ 非表示";
+
+  toggleText.style.cssText = `
+    flex-shrink: 0;
+    margin-left: 12px;
+    color: #666666;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  `;
+
+  button.appendChild(title);
+  button.appendChild(toggleText);
+
+  // 初期状態は表示
+  content.style.display = "";
+
+  button.addEventListener("click", function () {
+
+    const isOpen =
+      button.getAttribute("aria-expanded") === "true";
+
+    if (isOpen) {
+
+      content.style.display = "none";
+
+      toggleText.textContent = "▼ 表示";
+
+      button.setAttribute("aria-expanded", "false");
+
+    } else {
+
+      content.style.display = "";
+
+      toggleText.textContent = "▲ 非表示";
+
+      button.setAttribute("aria-expanded", "true");
+
+    }
+
+  });
+
+  card.appendChild(button);
+  card.appendChild(content);
+
+}
+
+
+// ========================================
+// 3つのカードに適用
+// ========================================
+
+function initializeAdditionalCardToggles() {
+
+  setupAdditionalCardToggle(
+    "workConfirmationSpace",
+    "作業確認書作成",
+    "#00b84f"
+  );
+
+  setupAdditionalCardToggle(
+    "workReceiptCard",
+    "作業明細一覧",
+    "#4472C4"
+  );
+
+  setupAdditionalCardToggle(
+    "customerExplanationCard",
+    "お客さまへの説明",
+    "#4472C4"
+  );
+
+}
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initializeAdditionalCardToggles
+  );
+
+} else {
+
+  initializeAdditionalCardToggles();
+
+}
+
   </script>
   
 </body>
