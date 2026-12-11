@@ -11841,11 +11841,22 @@ function createWorkLine(detail, canDelete) {
         } else if (option.unitPrice === null) {
           window.setTimeout(function () { priceInput.focus(); }, 0);
         }
-      }
+              }
 
-      calculateWorkLine(line);
+        // 商品マスタの数量を初期値として反映
+        if (
+          !option.freeWork &&
+          option.defaultQuantity !== null &&
+          option.defaultQuantity !== undefined
+        ) {
+          quantityInput.value = option.defaultQuantity;
+        } else {
+          quantityInput.value = "";
+        }
+
+        calculateWorkLine(line);
+      });
     });
-  });
 
   freeNameInput.addEventListener("input", function () {
     line.dataset.workName = this.value.trim();
