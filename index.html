@@ -2423,15 +2423,69 @@
     border-bottom: 1px solid #8EA9DB;
   }
 
-  /* 全作業合計 */
-  .work-receipt-table tfoot th,
-  .work-receipt-table tfoot td {
-    background: #ffffff;
-    color: #2F5597;
-    border-top: 2px solid #4472C4;
-    border-bottom: 2px solid #4472C4;
-    font-weight: 800;
-  }
+      /* 全作業合計 */
+    .work-receipt-table tfoot th,
+    .work-receipt-table tfoot td {
+      background: #ffffff;
+      color: #2F5597;
+      border-top: 2px solid #4472C4;
+      border-bottom: 2px solid #4472C4;
+      font-weight: 800;
+    }
+
+    /* ====================================== */
+    /* お客さまへの説明カード */
+    /* ====================================== */
+
+    .customer-explanation-card {
+      width: 100%;
+      margin-top: 22px;
+      padding: 22px 24px 26px;
+      background: #ffffff;
+      border-top: 5px solid #00c853;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+      box-sizing: border-box;
+    }
+
+    .customer-explanation-title {
+      margin: 0 0 20px;
+      color: #00b84f;
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .customer-explanation-textarea {
+      display: block;
+      width: 100%;
+      min-height: 160px;
+      padding: 14px;
+      box-sizing: border-box;
+      border: 1px solid #cccccc;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #333333;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.7;
+      resize: vertical;
+    }
+
+    .customer-explanation-textarea:focus {
+      outline: none;
+      border-color: #00b84f;
+      box-shadow: 0 0 0 3px rgba(0, 184, 79, 0.12);
+    }
+
+    @media (max-width: 600px) {
+      .customer-explanation-card {
+        padding: 20px 18px 24px;
+      }
+
+      .customer-explanation-title {
+        font-size: 20px;
+      }
+    }
 
   </style>
   
