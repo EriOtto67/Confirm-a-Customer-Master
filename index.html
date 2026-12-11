@@ -2196,6 +2196,118 @@
     font-size: 21px;
   }
 
+  /* ====================================== */
+  /* 全作業明細：レシート表示 */
+  /* ====================================== */
+  .work-receipt-card {
+    width: 100%;
+    margin-top: 22px;
+    padding: 22px 24px 26px;
+    background: #ffffff;
+    border-top: 5px solid #00c853;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  .work-receipt-card[hidden] {
+    display: none !important;
+  }
+
+  .work-receipt-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 16px;
+  }
+
+  .work-receipt-title {
+    margin: 0;
+    color: #00b84f;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .work-receipt-guide {
+    margin: 0;
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: right;
+  }
+
+  .work-receipt-paper {
+    overflow-x: auto;
+    background: #fffef9;
+    border: 1px solid #e4e0d4;
+    border-radius: 9px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .work-receipt-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    color: #333333;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .work-receipt-table th,
+  .work-receipt-table td {
+    padding: 13px 14px;
+    border-bottom: 1px dashed #d8d2c3;
+  }
+
+  .work-receipt-table thead th {
+    color: #555555;
+    background: #f7f5ed;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: left;
+  }
+
+  .work-receipt-table .work-receipt-number {
+    width: 16%;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .work-receipt-table .work-receipt-name {
+    width: 52%;
+    font-weight: 600;
+    word-break: break-word;
+  }
+
+  .work-receipt-empty td {
+    padding: 24px 14px;
+    color: #888888;
+    text-align: center;
+  }
+
+  .work-receipt-table tfoot th,
+  .work-receipt-table tfoot td {
+    padding-top: 17px;
+    padding-bottom: 17px;
+    color: #00883b;
+    background: #f0f8f3;
+    border-top: 2px solid #00b84f;
+    border-bottom: 0;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .work-receipt-table tfoot th {
+    text-align: right;
+  }
+
+  .work-receipt-table tfoot td {
+    text-align: right;
+    white-space: nowrap;
+  }
+
   @media (max-width: 600px) {
     .work-confirmation-options {
       display: grid;
@@ -2247,6 +2359,19 @@
     .work-detail-subtotal,
     .work-group-subtotal {
       text-align: right;
+    }
+
+    .work-receipt-card {
+      padding: 20px 12px 22px;
+    }
+
+    .work-receipt-header {
+      display: block;
+    }
+
+    .work-receipt-guide {
+      margin-top: 6px;
+      text-align: left;
     }
   }
 
@@ -4718,6 +4843,36 @@
             </div>
           </div>
         </section>
+      </section>
+
+      <section id="workReceiptCard" class="work-receipt-card" aria-labelledby="workReceiptTitle" hidden>
+        <div class="work-receipt-header">
+          <h2 id="workReceiptTitle" class="work-receipt-title">作業明細一覧</h2>
+          <p class="work-receipt-guide">入力した作業を作成順に表示します。内容の変更、行・明細の追加・削除は自動で反映されます。</p>
+        </div>
+        <div class="work-receipt-paper">
+          <table class="work-receipt-table">
+            <thead>
+              <tr>
+                <th scope="col" class="work-receipt-name">作業名</th>
+                <th scope="col" class="work-receipt-number">単価</th>
+                <th scope="col" class="work-receipt-number">数量</th>
+                <th scope="col" class="work-receipt-number">合計金額</th>
+              </tr>
+            </thead>
+            <tbody id="workReceiptBody">
+              <tr class="work-receipt-empty">
+                <td colspan="4">作業を入力すると、ここに明細が表示されます。</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="3">全作業合計</th>
+                <td id="workReceiptGrandTotal">0円</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
       </section>
 
   </div>
@@ -10919,6 +11074,7 @@ async function openHistoryCreationScreen(withWorkConfirmation = false) {
   // 同じ対応履歴画面を使用し、作業確認書スペースだけを切り替える。
   document.getElementById("workConfirmationSpace").style.display =
     withWorkConfirmation ? "block" : "none";
+  document.getElementById("workReceiptCard").hidden = !withWorkConfirmation;
   document.getElementById("staffScreen").style.display = "none";
   renderHistoryCustomerSummary();
   resetHistoryForm();
@@ -11125,51 +11281,22 @@ const workGroupDefinitions = {
   }
 };
 
-// 商品マスタ取得用フロー。GitHub反映前に実際のHTTP POST URLへ置換してください。
-const PRODUCT_MASTER_API_URL = "https://default1a2cf14ad33440fe9e6c8e9728b84d.0d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/b7b4b0a4036a49238376ba6431160992/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=KtHlRh6tI4yaxjnTz9E4yNN_vRAJNe-NG_Vp0WaeX_w";
-const productMasterCache = new Map();
-
-async function fetchProductMaster(groupId, category) {
-  const definition = workGroupDefinitions[groupId];
-  if (!definition || !definition.categories.includes(category)) {
-    throw new Error("作業区分が不正です。");
-  }
-  if (!PRODUCT_MASTER_API_URL.startsWith("https://")) {
-    throw new Error("商品マスタ取得URLが未設定です。");
-  }
-  const cacheKey = JSON.stringify([definition.label, category]);
-  if (productMasterCache.has(cacheKey)) return productMasterCache.get(cacheKey);
-
-  if (!getAuthToken()) throw new Error("AUTH_REQUIRED");
-  const response = await fetch(PRODUCT_MASTER_API_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      authToken: getAuthToken(),
-      workGroup: definition.label,
-      workCategory: category
-    })
-  });
-  if (response.status === 401) throw new Error("AUTH_REQUIRED");
-  if (!response.ok) throw new Error("商品マスタ取得エラー：HTTP " + response.status);
-  const data = await response.json();
-  if (data.success !== true || !Array.isArray(data.products)) {
-    throw new Error("商品マスタの応答形式が不正です。");
-  }
-  const records = data.products.map(function(product) {
-    const workName = String(product.workName ?? "").trim();
-    const rawPrice = String(product.price ?? "").trim();
-    const unitPrice = rawPrice === "" ? null : Number(rawPrice);
-    if (!workName || (unitPrice !== null && (!Number.isFinite(unitPrice) || unitPrice < 0))) {
-      throw new Error("商品マスタの商品名または単価が不正です。");
-    }
-    return { workName, unitPrice, freeWork: false };
-  });
-  productMasterCache.set(cacheKey, records);
-  return records;
-}
+// Power Automate連携前の既存データ。
+// 連携時は、アプリ540から取得した同じ4項目の配列で置き換える。
+let productMasterRecords = [
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Aサイズ）", unitPrice: 800 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Bサイズ / 16インチ以下）", unitPrice: 1000 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Bサイズ / 17インチ以上）", unitPrice: 1200 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Cサイズ）", unitPrice: 1500 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Dサイズ）", unitPrice: 2000 },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（フリー）", unitPrice: null },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ交換", workName: "タイヤ販売", unitPrice: null },
+  { workGroup: "タイヤ関連", workCategory: "タイヤ交換", workName: "タイヤ交換", unitPrice: null },
+  { workGroup: "タイヤ関連", workCategory: "その他タイヤ", workName: "廃タイヤ", unitPrice: 400 }
+];
 
 const TIRE_SALE_WORK_NAME = "タイヤ販売";
+let workReceiptSequence = 0;
 
 const FREE_WORK_OPTION = {
   workName: "その他（自由入力）",
@@ -11188,6 +11315,96 @@ function formatWorkAmount(value) {
   return Math.max(0, Math.trunc(number)).toLocaleString("ja-JP");
 }
 
+function getTireSaleReceiptName(line) {
+  const tireName = line.querySelector(".tire-name-input").value.trim();
+  const width = line.querySelector(".tire-width-input").value.trim();
+  const aspectRatio = line.querySelector(".tire-aspect-ratio-input").value.trim();
+  const rimDiameter = line.querySelector(".tire-rim-diameter-input").value.trim();
+  let tireSize = "";
+
+  if (width) tireSize = width;
+  if (aspectRatio) tireSize += `${tireSize ? "/" : ""}${aspectRatio}`;
+  if (rimDiameter) tireSize += `R${rimDiameter}`;
+
+  return [tireName, tireSize].filter(Boolean).join(" ") || TIRE_SALE_WORK_NAME;
+}
+
+function getWorkReceiptName(line) {
+  if (line.dataset.tireSale === "true") {
+    return getTireSaleReceiptName(line);
+  }
+
+  if (line.dataset.freeWork === "true") {
+    return line.querySelector(".work-free-name-input").value.trim();
+  }
+
+  return String(line.dataset.workName || "").trim();
+}
+
+function createWorkReceiptCell(text, className) {
+  const cell = document.createElement("td");
+  cell.className = className;
+  cell.textContent = text;
+  return cell;
+}
+
+function renderWorkReceipt() {
+  const receiptBody = document.getElementById("workReceiptBody");
+  const grandTotalElement = document.getElementById("workReceiptGrandTotal");
+  if (!receiptBody || !grandTotalElement) return;
+
+  const receiptRows = Array.from(document.querySelectorAll(".work-line"))
+    .map(function (line) {
+      const workName = getWorkReceiptName(line);
+      const price = parseWorkAmount(line.querySelector(".work-price-input").value);
+      const quantity = Number(line.querySelector(".work-quantity-input").value || 0);
+      const total = parseWorkAmount(line.querySelector(".work-total-input").value);
+      const hasEntry = Boolean(
+        workName || price > 0 || quantity > 0 || line.dataset.tireSale === "true"
+      );
+
+      return {
+        sequence: Number(line.dataset.receiptSequence || 0),
+        workName: workName || "作業名未入力",
+        price: price,
+        quantity: quantity,
+        total: total,
+        hasEntry: hasEntry
+      };
+    })
+    .filter(function (item) { return item.hasEntry; })
+    .sort(function (a, b) { return a.sequence - b.sequence; });
+
+  receiptBody.textContent = "";
+
+  if (receiptRows.length === 0) {
+    const emptyRow = document.createElement("tr");
+    emptyRow.className = "work-receipt-empty";
+    const emptyCell = document.createElement("td");
+    emptyCell.colSpan = 4;
+    emptyCell.textContent = "作業を入力すると、ここに明細が表示されます。";
+    emptyRow.appendChild(emptyCell);
+    receiptBody.appendChild(emptyRow);
+  } else {
+    receiptRows.forEach(function (item) {
+      const row = document.createElement("tr");
+      row.appendChild(createWorkReceiptCell(item.workName, "work-receipt-name"));
+      row.appendChild(createWorkReceiptCell(`${formatWorkAmount(item.price)}円`, "work-receipt-number"));
+      row.appendChild(createWorkReceiptCell(
+        Math.max(0, item.quantity).toLocaleString("ja-JP"),
+        "work-receipt-number"
+      ));
+      row.appendChild(createWorkReceiptCell(`${formatWorkAmount(item.total)}円`, "work-receipt-number"));
+      receiptBody.appendChild(row);
+    });
+  }
+
+  const grandTotal = receiptRows.reduce(function (sum, item) {
+    return sum + item.total;
+  }, 0);
+  grandTotalElement.textContent = `${formatWorkAmount(grandTotal)}円`;
+}
+
 function getWorkGroupElements(groupId) {
   return {
     panel: document.getElementById(`workGroup-${groupId}`),
@@ -11198,8 +11415,20 @@ function getWorkGroupElements(groupId) {
 
 function getWorkNameOptions(groupId, category) {
   const definition = workGroupDefinitions[groupId];
-  const key = JSON.stringify([definition.label, category]);
-  return [...(productMasterCache.get(key) || []), FREE_WORK_OPTION];
+  const records = productMasterRecords
+    .filter(function (record) {
+      return record.workGroup === definition.label && record.workCategory === category;
+    })
+    .map(function (record) {
+      return {
+        workName: record.workName,
+        unitPrice: record.unitPrice,
+        freeWork: false
+      };
+    });
+
+  records.push(FREE_WORK_OPTION);
+  return records;
 }
 
 function closeAllWorkNameMenus(exceptPicker) {
@@ -11242,6 +11471,7 @@ function updateWorkGroupTotal(groupId) {
     }, 0);
 
   elements.subtotal.textContent = `${formatWorkAmount(groupTotal)}円`;
+  renderWorkReceipt();
 }
 
 function setTireDetailVisibility(line, visible) {
@@ -11289,6 +11519,7 @@ function createWorkLine(detail, canDelete) {
   line.dataset.workName = "";
   line.dataset.freeWork = "false";
   line.dataset.tireSale = "false";
+  line.dataset.receiptSequence = String(++workReceiptSequence);
 
   const optionsHtml = options.map(function (option, index) {
     return `<button type="button" class="work-name-option" role="option" data-option-index="${index}">${option.workName}</button>`;
@@ -11403,6 +11634,11 @@ function createWorkLine(detail, canDelete) {
 
   freeNameInput.addEventListener("input", function () {
     line.dataset.workName = this.value.trim();
+    renderWorkReceipt();
+  });
+
+  line.querySelectorAll(".tire-detail-input").forEach(function (input) {
+    input.addEventListener("input", renderWorkReceipt);
   });
 
   line.querySelector(".work-free-cancel").addEventListener("click", function () {
@@ -11447,44 +11683,22 @@ function addWorkLine(detail) {
   updateWorkTotals(detail);
 }
 
-async function selectWorkCategory(detail, category, selectedButton) {
-  const requestId = String(Number(detail.dataset.productRequestId || 0) + 1);
-  detail.dataset.productRequestId = requestId;
-  const groupId = detail.dataset.groupId;
+function selectWorkCategory(detail, category, selectedButton) {
+  detail.dataset.workCategory = category;
+  detail.querySelectorAll(".work-category-button").forEach(function (button) {
+    const selected = button === selectedButton;
+    button.classList.toggle("is-selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+
   const status = detail.querySelector(".work-category-status");
-  const addButton = detail.querySelector(".work-add-line-button");
+  status.textContent = `選択中の作業区分：${category}`;
+  status.classList.add("has-selection");
+
   const lines = detail.querySelector(".work-lines-body");
-  addButton.disabled = true;
-  status.textContent = "商品マスタを取得しています...";
-  status.classList.remove("has-selection");
-  try {
-    await fetchProductMaster(groupId, category);
-    if (!detail.isConnected || detail.dataset.productRequestId !== requestId) return;
-    detail.dataset.workCategory = category;
-    detail.querySelectorAll(".work-category-button").forEach(function(button) {
-      const selected = button === selectedButton;
-      button.classList.toggle("is-selected", selected);
-      button.setAttribute("aria-pressed", String(selected));
-    });
-    status.textContent = `選択中の作業区分：${category}`;
-    status.classList.add("has-selection");
-    lines.innerHTML = "";
-    addButton.disabled = false;
-    addWorkLine(detail);
-  } catch (error) {
-    if (!detail.isConnected || detail.dataset.productRequestId !== requestId) return;
-    console.error("商品マスタ取得エラー:", error);
-    if (error.message === "AUTH_REQUIRED") {
-      requestHistoryReauthentication(function() {
-        return selectWorkCategory(detail, category, selectedButton);
-      });
-      return;
-    }
-    // 取得失敗時は既存の入力行を削除しない。
-    addButton.disabled = !detail.dataset.workCategory;
-    status.textContent = error.message || "商品マスタを取得できませんでした。";
-    status.classList.remove("has-selection");
-  }
+  lines.innerHTML = "";
+  detail.querySelector(".work-add-line-button").disabled = false;
+  addWorkLine(detail);
 }
 
 function updateDetailNumbers(groupId) {
