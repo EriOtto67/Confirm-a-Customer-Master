@@ -11125,19 +11125,49 @@ const workGroupDefinitions = {
   }
 };
 
-// Power Automate連携前の既存データ。
-// 連携時は、アプリ540から取得した同じ4項目の配列で置き換える。
-let productMasterRecords = [
-  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Aサイズ）", unitPrice: 800 },
-  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Bサイズ / 16インチ以下）", unitPrice: 1000 },
-  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Bサイズ / 17インチ以上）", unitPrice: 1200 },
-  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Cサイズ）", unitPrice: 1500 },
-  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（Dサイズ）", unitPrice: 2000 },
-  { workGroup: "タイヤ関連", workCategory: "タイヤ脱着", workName: "タイヤ脱着（フリー）", unitPrice: null },
-  { workGroup: "タイヤ関連", workCategory: "タイヤ交換", workName: "タイヤ販売", unitPrice: null },
-  { workGroup: "タイヤ関連", workCategory: "タイヤ交換", workName: "タイヤ交換", unitPrice: null },
-  { workGroup: "タイヤ関連", workCategory: "その他タイヤ", workName: "廃タイヤ", unitPrice: 400 }
-];
+// 商品マスタ取得用フロー。GitHub反映前に実際のHTTP POST URLへ置換してください。
+const PRODUCT_MASTER_API_URL = "ここにGet Product MasterのHTTP POST URLを貼り付ける";
+const productMasterCache = new Map();
+
+async function fetchProductMaster(groupId, category) {
+  const definition = workGroupDefinitions[groupId];
+  if (!definition || !definition.categories.includes(category)) {
+    throw new Error("作業区分が不正です。");
+  }
+  if (!PRODUCT_MASTER_API_URL.startsWith("https://")) {
+    throw new Error("商品マスタ取得URLが未設定です。");
+  }
+  const cacheKey = JSON.stringify([definition.label, category]);
+  if (productMasterCache.has(cacheKey)) return productMasterCache.get(cacheKey);
+
+  if (!getAuthToken()) throw new Error("AUTH_REQUIRED");
+  const response = await fetch(PRODUCT_MASTER_API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      authToken: getAuthToken(),
+      workGroup: definition.label,
+      workCategory: category
+    })
+  });
+  if (response.status === 401) throw new Error("AUTH_REQUIRED");
+  if (!response.ok) throw new Error("商品マスタ取得エラー：HTTP " + response.status);
+  const data = await response.json();
+  if (data.success !== true || !Array.isArray(data.products)) {
+    throw new Error("商品マスタの応答形式が不正です。");
+  }
+  const records = data.products.map(function(product) {
+    const workName = String(product.workName ?? "").trim();
+    const rawPrice = String(product.price ?? "").trim();
+    const unitPrice = rawPrice === "" ? null : Number(rawPrice);
+    if (!workName || (unitPrice !== null && (!Number.isFinite(unitPrice) || unitPrice < 0))) {
+      throw new Error("商品マスタの商品名または単価が不正です。");
+    }
+    return { workName, unitPrice, freeWork: false };
+  });
+  productMasterCache.set(cacheKey, records);
+  return records;
+}
 
 const TIRE_SALE_WORK_NAME = "タイヤ販売";
 
@@ -11168,20 +11198,8 @@ function getWorkGroupElements(groupId) {
 
 function getWorkNameOptions(groupId, category) {
   const definition = workGroupDefinitions[groupId];
-  const records = productMasterRecords
-    .filter(function (record) {
-      return record.workGroup === definition.label && record.workCategory === category;
-    })
-    .map(function (record) {
-      return {
-        workName: record.workName,
-        unitPrice: record.unitPrice,
-        freeWork: false
-      };
-    });
-
-  records.push(FREE_WORK_OPTION);
-  return records;
+  const key = JSON.stringify([definition.label, category]);
+  return [...(productMasterCache.get(key) || []), FREE_WORK_OPTION];
 }
 
 function closeAllWorkNameMenus(exceptPicker) {
@@ -11429,22 +11447,44 @@ function addWorkLine(detail) {
   updateWorkTotals(detail);
 }
 
-function selectWorkCategory(detail, category, selectedButton) {
-  detail.dataset.workCategory = category;
-  detail.querySelectorAll(".work-category-button").forEach(function (button) {
-    const selected = button === selectedButton;
-    button.classList.toggle("is-selected", selected);
-    button.setAttribute("aria-pressed", String(selected));
-  });
-
+async function selectWorkCategory(detail, category, selectedButton) {
+  const requestId = String(Number(detail.dataset.productRequestId || 0) + 1);
+  detail.dataset.productRequestId = requestId;
+  const groupId = detail.dataset.groupId;
   const status = detail.querySelector(".work-category-status");
-  status.textContent = `選択中の作業区分：${category}`;
-  status.classList.add("has-selection");
-
+  const addButton = detail.querySelector(".work-add-line-button");
   const lines = detail.querySelector(".work-lines-body");
-  lines.innerHTML = "";
-  detail.querySelector(".work-add-line-button").disabled = false;
-  addWorkLine(detail);
+  addButton.disabled = true;
+  status.textContent = "商品マスタを取得しています...";
+  status.classList.remove("has-selection");
+  try {
+    await fetchProductMaster(groupId, category);
+    if (!detail.isConnected || detail.dataset.productRequestId !== requestId) return;
+    detail.dataset.workCategory = category;
+    detail.querySelectorAll(".work-category-button").forEach(function(button) {
+      const selected = button === selectedButton;
+      button.classList.toggle("is-selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+    status.textContent = `選択中の作業区分：${category}`;
+    status.classList.add("has-selection");
+    lines.innerHTML = "";
+    addButton.disabled = false;
+    addWorkLine(detail);
+  } catch (error) {
+    if (!detail.isConnected || detail.dataset.productRequestId !== requestId) return;
+    console.error("商品マスタ取得エラー:", error);
+    if (error.message === "AUTH_REQUIRED") {
+      requestHistoryReauthentication(function() {
+        return selectWorkCategory(detail, category, selectedButton);
+      });
+      return;
+    }
+    // 取得失敗時は既存の入力行を削除しない。
+    addButton.disabled = !detail.dataset.workCategory;
+    status.textContent = error.message || "商品マスタを取得できませんでした。";
+    status.classList.remove("has-selection");
+  }
 }
 
 function updateDetailNumbers(groupId) {
