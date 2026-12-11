@@ -5236,6 +5236,17 @@
       >お客さまへの説明は入力されていません。</div>
     </section>
 
+    <!-- お客さまカルテから戻る -->
+<div style="margin-top: 32px; margin-bottom: 24px;">
+  <button
+    type="button"
+    id="customerChartBackButton"
+    class="history-form-back-button"
+  >
+    戻る
+  </button>
+</div>
+
   </div>
 
 
@@ -12555,23 +12566,52 @@ function renderCustomerChart() {
   }
 }
 
-document
-  .getElementById("goToCustomerChartButton")
-  .addEventListener("click", function () {
-    renderCustomerChart();
+  document
+    .getElementById("goToCustomerChartButton")
+    .addEventListener("click", function () {
+      renderCustomerChart();
 
-    const historyCreationScreen = document.getElementById("historyCreationScreen");
-    const customerChartScreen = document.getElementById("customerChartScreen");
+      const historyCreationScreen =
+        document.getElementById("historyCreationScreen");
 
-    historyCreationScreen.style.display = "none";
-    customerChartScreen.style.display = "block";
-    customerChartScreen.setAttribute("aria-hidden", "false");
+      const customerChartScreen =
+        document.getElementById("customerChartScreen");
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
+      historyCreationScreen.style.display = "none";
+      customerChartScreen.style.display = "block";
+      customerChartScreen.setAttribute("aria-hidden", "false");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
     });
-  });
+
+  // ========================================
+  // お客さまカルテから作業確認書作成画面へ戻る
+  // ========================================
+
+  document
+    .getElementById("customerChartBackButton")
+    .addEventListener("click", function () {
+
+      const customerChartScreen =
+        document.getElementById("customerChartScreen");
+
+      const historyCreationScreen =
+        document.getElementById("historyCreationScreen");
+
+      customerChartScreen.style.display = "none";
+      customerChartScreen.setAttribute("aria-hidden", "true");
+
+      historyCreationScreen.style.display = "block";
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    });
 
   </script>
   
