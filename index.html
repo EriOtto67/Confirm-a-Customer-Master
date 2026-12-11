@@ -2487,6 +2487,160 @@
       }
     }
 
+
+
+  /* ====================================== */
+  /* お客さまカルテ画面（緑基調・閲覧専用） */
+  /* ====================================== */
+
+  #customerChartScreen {
+    display: none;
+  }
+
+  .customer-chart-card {
+    width: 100%;
+    margin-top: 22px;
+    padding: 22px 24px 26px;
+    background: #ffffff;
+    border-top: 5px solid #00c853;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  .customer-chart-card-title {
+    margin: 0 0 20px;
+    color: #00b84f;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .customer-chart-receipt-paper {
+    width: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #00b84f;
+    border-radius: 9px;
+  }
+
+  .customer-chart-receipt-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background: #ffffff;
+    color: #333333;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .customer-chart-receipt-table th,
+  .customer-chart-receipt-table td {
+    padding: 13px 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .customer-chart-receipt-table thead th {
+    color: #ffffff;
+    background: #00b84f;
+    border-bottom: 1px solid #00a447;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: left;
+  }
+
+  .customer-chart-receipt-table tbody td {
+    color: #333333;
+    background: #ffffff;
+    border-bottom: 1px solid #a8dcbc;
+  }
+
+  .customer-chart-receipt-table .work-receipt-name {
+    width: 52%;
+    font-weight: 600;
+    word-break: break-word;
+  }
+
+  .customer-chart-receipt-table .work-receipt-number {
+    width: 16%;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .customer-chart-receipt-table .work-receipt-empty td {
+    padding: 24px 14px;
+    color: #777777;
+    text-align: center;
+  }
+
+  .customer-chart-receipt-table tfoot th,
+  .customer-chart-receipt-table tfoot td {
+    padding-top: 17px;
+    padding-bottom: 17px;
+    color: #00883b;
+    background: #f0f8f3;
+    border-top: 2px solid #00b84f;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .customer-chart-receipt-table tfoot th,
+  .customer-chart-receipt-table tfoot td {
+    text-align: right;
+  }
+
+  .customer-chart-receipt-table tfoot td {
+    white-space: nowrap;
+  }
+
+  .customer-chart-explanation {
+    width: 100%;
+    min-height: 160px;
+    padding: 14px;
+    color: #333333;
+    background: #f7fbf8;
+    border: 1px solid #8fd2aa;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .customer-chart-explanation.is-empty {
+    color: #888888;
+  }
+
+  @media (max-width: 600px) {
+    .customer-chart-card {
+      padding: 20px 12px 22px;
+    }
+
+    .customer-chart-card-title {
+      font-size: 20px;
+    }
+
+    .customer-chart-receipt-table {
+      font-size: 12px;
+    }
+
+    .customer-chart-receipt-table th,
+    .customer-chart-receipt-table td {
+      padding: 10px 7px;
+    }
+
+    .customer-chart-receipt-table tfoot th,
+    .customer-chart-receipt-table tfoot td {
+      font-size: 15px;
+    }
+
+    .customer-chart-explanation {
+      min-height: 140px;
+      font-size: 15px;
+    }
+  }
+
   </style>
   
 </head>
@@ -5035,6 +5189,56 @@
   </div>
 
 
+  <!-- ====================================== -->
+  <!-- お客さまカルテ画面 -->
+  <!-- ====================================== -->
+  <div id="customerChartScreen" class="container" aria-hidden="true">
+
+    <div class="page-header">
+      <h1 class="page-title">お客さまカルテ</h1>
+    </div>
+
+    <section class="customer-chart-card" aria-labelledby="customerChartWorkTitle">
+      <h2 id="customerChartWorkTitle" class="customer-chart-card-title">作業明細一覧</h2>
+
+      <div class="customer-chart-receipt-paper">
+        <table class="customer-chart-receipt-table">
+          <thead>
+            <tr>
+              <th scope="col" class="work-receipt-name">作業名</th>
+              <th scope="col" class="work-receipt-number">単価</th>
+              <th scope="col" class="work-receipt-number">数量</th>
+              <th scope="col" class="work-receipt-number">合計金額</th>
+            </tr>
+          </thead>
+          <tbody id="customerChartWorkBody">
+            <tr class="work-receipt-empty">
+              <td colspan="4">作業明細はありません。</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="3">全作業合計</th>
+              <td id="customerChartGrandTotal">0円</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="customer-chart-card" aria-labelledby="customerChartExplanationTitle">
+      <h2 id="customerChartExplanationTitle" class="customer-chart-card-title">お客さまへの説明</h2>
+      <div
+        id="customerChartExplanation"
+        class="customer-chart-explanation is-empty"
+        role="textbox"
+        aria-readonly="true"
+      >お客さまへの説明は入力されていません。</div>
+    </section>
+
+  </div>
+
+
   <script>
     // ========================================
 // ログイン認証設定
@@ -5164,7 +5368,7 @@ let savedScreenState = null;
 function showLoginScreen() {
 
   // 現在表示している画面を記録
-  if (!savedScreenState && ["customerInfo", "staffModeScreen", "staffScreen", "historyCreationScreen"].some(
+  if (!savedScreenState && ["customerInfo", "staffModeScreen", "staffScreen", "historyCreationScreen", "customerChartScreen"].some(
     id => getComputedStyle(document.getElementById(id)).display !== "none"
   )) {
 
@@ -5179,7 +5383,10 @@ function showLoginScreen() {
         document.getElementById("staffScreen").style.display,
 
       historyCreationScreen:
-        document.getElementById("historyCreationScreen").style.display
+        document.getElementById("historyCreationScreen").style.display,
+
+      customerChartScreen:
+        document.getElementById("customerChartScreen").style.display
     };
 
   }
@@ -5199,6 +5406,10 @@ function showLoginScreen() {
 
   // 対応履歴作成画面も非表示にする
   document.getElementById("historyCreationScreen").style.display =
+    "none";
+
+  // お客さまカルテ画面も非表示にする
+  document.getElementById("customerChartScreen").style.display =
     "none";
 
   document.getElementById("loading").style.display =
@@ -5225,6 +5436,9 @@ function hideLoginScreen() {
 
     document.getElementById("historyCreationScreen").style.display =
       savedScreenState.historyCreationScreen;
+
+    document.getElementById("customerChartScreen").style.display =
+      savedScreenState.customerChartScreen;
 
     savedScreenState = null;
 
@@ -12304,6 +12518,60 @@ if (document.readyState === "loading") {
   initializeAdditionalCardToggles();
 
 }
+
+
+// ========================================
+// お客さまカルテ：入力済み内容の閲覧専用表示
+// ========================================
+
+function renderCustomerChart() {
+  // 最新の入力内容を、既存の作業明細一覧へ先に反映する。
+  renderWorkReceipt();
+
+  const sourceBody = document.getElementById("workReceiptBody");
+  const targetBody = document.getElementById("customerChartWorkBody");
+  const sourceGrandTotal = document.getElementById("workReceiptGrandTotal");
+  const targetGrandTotal = document.getElementById("customerChartGrandTotal");
+
+  targetBody.replaceChildren();
+
+  // 既存の一覧を行単位で複製するため、画面上の上から下の順番、
+  // タイヤ販売のタイヤ名・サイズ、金額表示をそのまま引き継ぐ。
+  Array.from(sourceBody.children).forEach(function (sourceRow) {
+    targetBody.appendChild(sourceRow.cloneNode(true));
+  });
+
+  targetGrandTotal.textContent = sourceGrandTotal.textContent;
+
+  const explanationText = document.getElementById("customerExplanationText").value;
+  const explanationDisplay = document.getElementById("customerChartExplanation");
+
+  if (explanationText === "") {
+    explanationDisplay.textContent = "お客さまへの説明は入力されていません。";
+    explanationDisplay.classList.add("is-empty");
+  } else {
+    explanationDisplay.textContent = explanationText;
+    explanationDisplay.classList.remove("is-empty");
+  }
+}
+
+document
+  .getElementById("goToCustomerChartButton")
+  .addEventListener("click", function () {
+    renderCustomerChart();
+
+    const historyCreationScreen = document.getElementById("historyCreationScreen");
+    const customerChartScreen = document.getElementById("customerChartScreen");
+
+    historyCreationScreen.style.display = "none";
+    customerChartScreen.style.display = "block";
+    customerChartScreen.setAttribute("aria-hidden", "false");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
 
   </script>
   
